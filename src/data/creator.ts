@@ -197,7 +197,7 @@ export default defineCreator({
     observacao: '',
   },
 
-  // ── CONTATO  // ── CONTATO ────────────────────────────────────────────────────────────────
+  // ── CONTATO────────────────────────────────────────────────────────────────
   // Deixe vazio ('') o que você não quiser mostrar.
   contato: {
     titulo: 'Vamos criar juntos?',
