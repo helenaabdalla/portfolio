@@ -22,7 +22,7 @@ export default defineCreator({
   // com pessoa, marcas e números fictícios. Só serve para o modelo: antes de
   // publicar com o seu nome, tire o que sobrou de exemplo e mude para false
   // (o build não publica o site com o seu nome e esta faixa ligada).
-  modoExemplo: true,
+  modoExemplo: false,
 
   // Endereço do site, ex.: 'https://portfolio-ugc.seunome.workers.dev' ou, com domínio
   // próprio, 'https://www.seunome.com.br'. Aparece na Cloudflare, na página do projeto.
@@ -57,16 +57,16 @@ export default defineCreator({
 
   // ── TOPO ───────────────────────────────────────────────────────────────────
   topo: {
-    nome: 'Bia Exemplo',
+    nome: 'Helena Abdalla',
     // Nome do arquivo da sua foto. A foto vai na pasta src/imagens.
     // Uma foto vertical (em pé) fica melhor. JPG, PNG ou WEBP.
-    foto: 'foto.jpg',
+    foto: 'minha-foto.jpeg',
     // Descreva a foto em poucas palavras. É lido em voz alta para pessoas cegas.
-    fotoDescricao: 'Ilustração no lugar da foto da creator fictícia Bia Exemplo',
+    fotoDescricao: 'Helena Abdalla levemente sorrindo, olhando para a câmera',
     // Seu nicho em uma linha. Aparece em letras pequenas acima do nome.
-    nicho: 'Skincare, casa e pets',
+    nicho: 'Tech, Beleza, Moda, Pets e Experiências',
     // Bio curta: 2 ou 3 frases sobre o que você cria.
-    bio: 'Crio vídeos curtos que mostram o produto na vida real: na pia do banheiro, na bancada da cozinha, no passeio com o cachorro. Sou uma creator fictícia, inventada para este modelo de portfólio.',
+    bio: 'Criação de vídeos e fotos UGC para transformar seu produto em conteúdos fáceis de assistir. Meu objetivo é levar conversas criativas e sinceras que unam marcas e pessoas.',
     botao: {
       // Texto do botão principal.
       texto: 'Quero um orçamento',
@@ -89,197 +89,18 @@ export default defineCreator({
     // true: os vídeos tocam sem som enquanto aparecem na tela (a marca toca para ouvir).
     // false: ficam parados mostrando a capa até alguém tocar.
     previaAutomatica: true,
-    lista: [
-      {
-        arquivo: '116062710-larisis-queiroz-sandalia-marrom-salto-taca-tiras-lancamento-01-v2.mp4',
-        capa: '116062710-larisis-queiroz-sandalia-marrom-salto-taca-tiras-lancamento-01-v2.jpg',
-        marca: 'Domidona',
-        formato: 'Look do dia',
-        nicho: 'Moda',
-        duracao: '0:25',
-        autoral: false,
-      },
-      {
-        // Nome do arquivo do vídeo (o que o "npm run comprimir" gerou).
-        arquivo: 'exemplo-01-unboxing.mp4',
-        // Capa (imagem mostrada antes de tocar). Se não preencher, usa o mesmo
-        // nome do vídeo terminando em .jpg, que é o que o "npm run comprimir" gera.
-        capa: 'exemplo-01-unboxing.jpg',
-        // Marca ou produto do vídeo.
-        marca: 'Lumi Cosméticos (marca fictícia)',
-        // Formato. Sugestões: 'Unboxing', 'Review', 'Tutorial', 'Antes e depois',
-        // 'Rotina', 'Depoimento', 'Receita', 'Look do dia', 'Comparativo'.
-        formato: 'Unboxing',
-        // Opcional: nicho do vídeo (ex.: 'Skincare', 'Pets', 'Casa e organização').
-        // Com 2 nichos ou mais, os vídeos aparecem separados por nicho, cada um com
-        // seu título, e com atalhos no alto da seção. Escreva o nome sempre igual
-        // nos vídeos do mesmo nicho. Os nichos aparecem na ordem desta lista.
-        nicho: 'Skincare',
-        // Duração em minutos:segundos.
-        duracao: '0:12',
-        // true = conteúdo autoral: gravado por conta própria, SEM contrato com a marca.
-        //        Mostra o selo "Conteúdo autoral" para nunca parecer trabalho pago.
-        // false = trabalho feito para a marca.
-        autoral: false,
-        // Opcional: nome da campanha (igual ao da seção CAMPANHA lá embaixo).
-        // O vídeo passa a aparecer no bloco da campanha em vez da grade.
-        campanha: 'Black Friday',
-      },
-      {
-        arquivo: 'exemplo-03-review.mp4',
-        capa: 'exemplo-03-review.jpg',
-        marca: 'Sérum de vitamina C (comprado por mim)',
-        formato: 'Review',
-        nicho: 'Skincare',
-        duracao: '0:10',
-        autoral: true,
-      },
-      {
-        arquivo: 'exemplo-07-rotina-noturna.mp4',
-        capa: 'exemplo-07-rotina-noturna.jpg',
-        marca: 'Lumi Cosméticos (marca fictícia)',
-        formato: 'Rotina',
-        nicho: 'Skincare',
-        duracao: '0:13',
-        autoral: false,
-      },
-      {
-        arquivo: 'exemplo-10-antes-e-depois.mp4',
-        capa: 'exemplo-10-antes-e-depois.jpg',
-        marca: 'Protetor solar (comprado por mim)',
-        formato: 'Antes e depois',
-        nicho: 'Skincare',
-        duracao: '0:09',
-        autoral: true,
-      },
-      {
-        arquivo: 'exemplo-11-tutorial.mp4',
-        capa: 'exemplo-11-tutorial.jpg',
-        marca: 'Lumi Cosméticos (marca fictícia)',
-        formato: 'Tutorial',
-        nicho: 'Skincare',
-        duracao: '0:12',
-        autoral: false,
-      },
-      {
-        arquivo: 'exemplo-02-rotina.mp4',
-        capa: 'exemplo-02-rotina.jpg',
-        marca: 'Casa Brisa (marca fictícia)',
-        formato: 'Rotina',
-        nicho: 'Casa e organização',
-        duracao: '0:15',
-        autoral: false,
-      },
-      {
-        arquivo: 'exemplo-05-antes-e-depois.mp4',
-        capa: 'exemplo-05-antes-e-depois.jpg',
-        marca: 'Organizadores de gaveta',
-        formato: 'Antes e depois',
-        nicho: 'Casa e organização',
-        duracao: '0:09',
-        autoral: true,
-      },
-      {
-        arquivo: 'exemplo-12-unboxing.mp4',
-        capa: 'exemplo-12-unboxing.jpg',
-        marca: 'Casa Brisa (marca fictícia)',
-        formato: 'Unboxing',
-        nicho: 'Casa e organização',
-        duracao: '0:11',
-        autoral: false,
-      },
-      {
-        arquivo: 'exemplo-13-review.mp4',
-        capa: 'exemplo-13-review.jpg',
-        marca: 'Aromatizador de ambiente (comprado por mim)',
-        formato: 'Review',
-        nicho: 'Casa e organização',
-        duracao: '0:10',
-        autoral: true,
-      },
-      {
-        arquivo: 'exemplo-06-depoimento.mp4',
-        capa: 'exemplo-06-depoimento.jpg',
-        marca: 'Café Aurora (marca fictícia)',
-        formato: 'Depoimento',
-        nicho: 'Café e cozinha',
-        duracao: '0:11',
-        autoral: false,
-      },
-      {
-        arquivo: 'exemplo-09-receita.mp4',
-        capa: 'exemplo-09-receita.jpg',
-        marca: 'Café Aurora (marca fictícia)',
-        formato: 'Receita',
-        nicho: 'Café e cozinha',
-        duracao: '0:14',
-        autoral: false,
-      },
-      {
-        arquivo: 'exemplo-14-unboxing.mp4',
-        capa: 'exemplo-14-unboxing.jpg',
-        marca: 'Verde Vivo (marca fictícia)',
-        formato: 'Unboxing',
-        nicho: 'Café e cozinha',
-        duracao: '0:13',
-        autoral: false,
-      },
-      {
-        arquivo: 'exemplo-15-review.mp4',
-        capa: 'exemplo-15-review.jpg',
-        marca: 'Cafeteira (comprada por mim)',
-        formato: 'Review',
-        nicho: 'Café e cozinha',
-        duracao: '0:09',
-        autoral: true,
-      },
-      {
-        arquivo: 'exemplo-04-tutorial.mp4',
-        capa: 'exemplo-04-tutorial.jpg',
-        marca: 'Pet Feliz (marca fictícia)',
-        formato: 'Tutorial',
-        nicho: 'Pets',
-        duracao: '0:14',
-        autoral: false,
-        campanha: 'Black Friday',
-      },
-      {
-        arquivo: 'exemplo-08-review.mp4',
-        capa: 'exemplo-08-review.jpg',
-        marca: 'Pet Feliz (marca fictícia)',
-        formato: 'Review',
-        nicho: 'Pets',
-        duracao: '0:10',
-        autoral: false,
-      },
-      {
-        arquivo: 'exemplo-16-unboxing.mp4',
-        capa: 'exemplo-16-unboxing.jpg',
-        marca: 'Pet Feliz (marca fictícia)',
-        formato: 'Unboxing',
-        nicho: 'Pets',
-        duracao: '0:12',
-        autoral: false,
-      },
-      {
-        arquivo: 'exemplo-17-rotina.mp4',
-        capa: 'exemplo-17-rotina.jpg',
-        marca: 'Nuvem Kids (marca fictícia)',
-        formato: 'Rotina',
-        nicho: 'Pets',
-        duracao: '0:14',
-        autoral: false,
-      },
-      {
-        arquivo: 'exemplo-18-antes-e-depois.mp4',
-        capa: 'exemplo-18-antes-e-depois.jpg',
-        marca: 'Caminha para gatos (comprada por mim)',
-        formato: 'Antes e depois',
-        nicho: 'Pets',
-        duracao: '0:10',
-        autoral: true,
-      },
-    ],
+    // Para adicionar: coloque o vídeo original na pasta videos-originais e peça para comprimir.
+    // Modelo de bloco:
+    // {
+    //   arquivo: 'nome-do-video.mp4',
+    //   capa: 'nome-do-video.jpg',
+    //   marca: 'Nome da marca ou produto',
+    //   formato: 'Unboxing',
+    //   nicho: 'Beleza',
+    //   duracao: '0:15',
+    //   autoral: false, // true = gravado sem contrato com a marca
+    // },
+    lista: [],
   },
 
   // ── CAMPANHA SAZONAL ───────────────────────────────────────────────────────
@@ -289,7 +110,7 @@ export default defineCreator({
   // Enquanto estiver ligada, aparece uma faixa no alto do site; nos temas 'revista', 'terra' e 'alviverde', o topo
   // inteiro também fica na cor da campanha (preto, ou a cor escolhida em `cor`).
   campanha: {
-    mostrar: true,
+    mostrar: false,
     nome: 'Black Friday',
     chamada: 'Agenda aberta para Black Friday',
     texto: 'Ainda tenho datas para gravar conteúdos de Black Friday. Feche agora e receba os vídeos antes da semana da oferta.',
@@ -324,14 +145,7 @@ export default defineCreator({
   marcas: {
     mostrar: true,
     titulo: 'Marcas com quem já trabalhei',
-    lista: [
-      { nome: 'Lumi Cosméticos (marca fictícia)', logo: 'logo-lumi.png' },
-      { nome: 'Casa Brisa (marca fictícia)', logo: 'logo-casa-brisa.png' },
-      { nome: 'Pet Feliz (marca fictícia)', logo: 'logo-pet-feliz.png' },
-      { nome: 'Café Aurora (marca fictícia)', logo: 'logo-cafe-aurora.png' },
-      { nome: 'Verde Vivo (marca fictícia)', logo: 'logo-verde-vivo.png' },
-      { nome: 'Nuvem Kids (marca fictícia)', logo: 'logo-nuvem-kids.png' },
-    ],
+    lista: [],
   },
 
   // ── RESULTADOS ─────────────────────────────────────────────────────────────
@@ -340,20 +154,10 @@ export default defineCreator({
   resultados: {
     mostrar: true,
     titulo: 'O que os vídeos entregaram',
-    numeros: [
-      { valor: '1,2 mi', legenda: 'visualizações somadas (número de exemplo)' },
-      { valor: '4,8%', legenda: 'taxa média de cliques nos anúncios (número de exemplo)' },
-      { valor: '38', legenda: 'vídeos entregues (número de exemplo)' },
-    ],
+    numeros: [],
     // Prints de métricas: o arquivo vai em src/imagens.
-    prints: [{ imagem: 'print-exemplo.png', legenda: 'Print de exemplo: alcance de um vídeo nos primeiros 7 dias' }],
-    depoimentos: [
-      {
-        texto: 'Depoimento de exemplo: entregou antes do prazo e o vídeo virou nosso anúncio principal do mês.',
-        autor: 'Pessoa fictícia',
-        marca: 'Lumi Cosméticos (fictícia)',
-      },
-    ],
+    prints: [],
+    depoimentos: [],
   },
 
   // ── COMO EU TRABALHO ───────────────────────────────────────────────────────
@@ -376,51 +180,38 @@ export default defineCreator({
   // Pacotes com preço: a marca decide mais rápido quando já sabe quanto custa.
   // Cada pacote tem um botão que abre o WhatsApp já falando daquele pacote.
   valores: {
-    mostrar: true,
+    mostrar: false,
     titulo: 'Pacotes e valores',
     // Opcional: uma frase antes dos pacotes.
-    texto: 'Escolha o pacote que combina com a sua campanha. Valores de exemplo: troque pelos seus.',
-    pacotes: [
-      // nome: o que a marca recebe. detalhe: um complemento curto (opcional).
-      // preco: se ficar vazio, aparece "Sob consulta".
-      // etiqueta (opcional): destaca o pacote, ex.: 'Mais pedido'.
-      { nome: '1 vídeo', detalhe: '+ 2 fotos', preco: 'R$ 400', descricao: 'Para conhecer meu trabalho e testar o formato UGC.' },
-      {
-        nome: '3 vídeos',
-        detalhe: '+ 5 fotos',
-        preco: 'R$ 1.050',
-        descricao: 'Três ganchos diferentes para a marca descobrir qual funciona melhor nos anúncios.',
-        etiqueta: 'Mais pedido',
-      },
-      { nome: '5 vídeos', detalhe: '+ 8 fotos', preco: 'R$ 1.600', descricao: 'Uma sequência pensada para a campanha inteira.' },
-    ],
-    // Opcional: itens vendidos separados.
-    avulsos: [
-      { nome: 'Foto de produto', preco: 'R$ 60' },
-      { nome: 'Variação de gancho ou chamada', preco: 'R$ 80' },
-      { nome: 'Cada mês extra de uso em anúncios', preco: 'R$ 60' },
-    ],
+    texto: '',
+    // nome: o que a marca recebe. detalhe: um complemento curto (opcional).
+    // preco: se ficar vazio, aparece "Sob consulta".
+    // etiqueta (opcional): destaca o pacote, ex.: 'Mais pedido'.
+    // Ex.: { nome: '1 vídeo', detalhe: '+ 2 fotos', preco: 'R$ 000', descricao: 'Uma frase sobre o pacote.' },
+    pacotes: [],
+    // Opcional: itens vendidos separados. Ex.: { nome: 'Foto de produto', preco: 'R$ 00' },
+    avulsos: [],
     // Texto do botão de cada pacote.
     botao: 'Quero este pacote',
     // Opcional: uma observação no fim da seção.
-    observacao: 'Todos os pacotes incluem roteiro, gravação, edição e duas rodadas de ajuste.',
+    observacao: '',
   },
 
-  // ── CONTATO ────────────────────────────────────────────────────────────────
+  // ── CONTATO  // ── CONTATO ────────────────────────────────────────────────────────────────
   // Deixe vazio ('') o que você não quiser mostrar.
   contato: {
     titulo: 'Vamos criar juntos?',
     texto: 'Me conte o produto, o prazo e onde o vídeo vai rodar. Respondo em até um dia útil.',
     whatsapp: {
       // 55 + DDD + número. Pode escrever com espaço ou traço.
-      numero: '55 11 90000-0000',
+      numero: '55 11 94515-2700',
       // Mensagem que já aparece escrita quando a marca abre o WhatsApp.
-      mensagem: 'Oi, Bia! Vi seu portfólio e quero conversar sobre um conteúdo UGC.',
+      mensagem: 'Oi! Vi seu portfólio e quero conversar sobre um conteúdo',
     },
-    email: 'bia@example.com',
+    email: 'helena.abdalla.ugc@gmail.com',
     // Só o perfil, com ou sem @.
-    instagram: '@instagram',
-    tiktok: '@tiktok',
+    instagram: '@helenaabdalla.ugc',
+    tiktok: '@abdallahelena',
     // Opcional: link do mídia kit (https://...) ou um PDF colocado na pasta public (ex.: 'midia-kit.pdf').
     midiaKit: '',
   },
