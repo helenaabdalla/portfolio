@@ -110,6 +110,39 @@ export default defineCreator({
     },
   },
 
+  // ── CASES ──────────────────────────────────────────────────────────────────
+  // Trabalhos em destaque, com vídeo, prints de métricas e números de resultado.
+  // Use só números reais, que você consegue provar (os prints ajudam nisso).
+  cases: {
+    mostrar: true,
+    lista: [
+      {
+        marca: 'Netflix',
+        // Logo em src/imagens (opcional).
+        logo: 'netflix-logo.jpg',
+        titulo: 'Você conhece a história do brinco?',
+        texto: 'A Netflix me convidou para divulgar a série "O lado bom de ser traída". No vídeo, um gancho prende a atenção logo de cara e as cenas conectam histórias de traição do dia a dia, criando identificação com quem assiste.',
+        video: {
+          arquivo: 'netflix-serie.mp4',
+          capa: 'netflix-serie.jpg',
+          duracao: '0:42',
+          legenda: 'Vídeo · TikTok',
+          descricao: 'Vídeo de Helena Abdalla para a série O lado bom de ser traída, da Netflix',
+        },
+        // Prints de métricas (arquivos em src/imagens).
+        imagens: [
+          { imagem: 'netflix-1.jpeg', legenda: 'Métricas · TikTok Studio', descricao: 'Print do TikTok Studio com 3,7 milhões de visualizações e 23 mil curtidas' },
+          { imagem: 'netflix-2.jpeg', legenda: 'Publicação · TikTok', descricao: 'Print da publicação no TikTok, marcada como parceria paga, com 23,7 mil curtidas' },
+        ],
+        // Números em destaque, em letra grande.
+        metricas: [
+          { valor: '+3,7M', legenda: 'de views' },
+          { valor: '+23 mil', legenda: 'likes' },
+        ],
+      },
+    ],
+  },
+
   // ── VÍDEOS ─────────────────────────────────────────────────────────────────
   // Para adicionar um vídeo: coloque o arquivo original na pasta videos-originais e rode
   // "npm run comprimir". No modo 'local' ele já salva em public/videos; no modo 'r2', envie

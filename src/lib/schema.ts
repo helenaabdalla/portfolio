@@ -150,6 +150,40 @@ export const esquema = z
         .optional(),
     }),
 
+    cases: secao('Cases', {
+      lista: z
+        .array(
+          z.strictObject({
+            marca: texto('faltou a marca do {item}'),
+            logo: imagem('do logo').optional(),
+            titulo: texto('faltou o título do {item}'),
+            texto: opcional,
+            video: z
+              .strictObject({
+                arquivo: texto('faltou o nome do arquivo do vídeo do {item}').regex(/^[a-z0-9][a-z0-9._-]*\.mp4$/i, {
+                  error: 'o vídeo do {item} precisa terminar em .mp4 e não pode ter espaço nem acento (use o nome que o "npm run comprimir" gerou)',
+                }),
+                capa: opcional,
+                duracao: opcional,
+                legenda: opcional,
+                descricao: texto('faltou descrever o vídeo do {item} em poucas palavras (é lido em voz alta para pessoas cegas)'),
+              })
+              .optional(),
+            imagens: z
+              .array(
+                z.strictObject({
+                  imagem: imagem('da imagem do case'),
+                  legenda: opcional,
+                  descricao: texto('faltou descrever a imagem do case em poucas palavras (é lido em voz alta para pessoas cegas)'),
+                }),
+              )
+              .default([]),
+            metricas: z.array(z.strictObject({ valor: texto('faltou o valor da métrica'), legenda: texto('faltou a legenda da métrica') })).default([]),
+          }),
+        )
+        .default([]),
+    }),
+
     videos: secao('Vídeos', {
       texto: opcional,
       previaAutomatica: sim(true),
@@ -255,11 +289,11 @@ export type Conteudo = z.output<typeof esquema>;
 const SECOES: Record<string, string> = {
   modoExemplo: 'Modo exemplo', endereco: 'Endereço do site', modoDosVideos: 'Modo dos vídeos', urlDosVideos: 'URL dos vídeos',
   tema: 'Tema', cores: 'Cores',
-  topo: 'Topo', sobreMim: 'Sobre mim', videos: 'Vídeos', campanha: 'Campanha', diferenciais: 'Diferenciais', marcas: 'Marcas',
+  topo: 'Topo', sobreMim: 'Sobre mim', cases: 'Cases', videos: 'Vídeos', campanha: 'Campanha', diferenciais: 'Diferenciais', marcas: 'Marcas',
   resultados: 'Resultados', comoTrabalho: 'Como trabalho', valores: 'Valores', contato: 'Contato', seo: 'SEO',
 };
 const ITENS: Record<string, string> = {
-  'videos.lista': 'vídeo', 'sobreMim.paragrafos': 'parágrafo', 'diferenciais.lista': 'diferencial', 'marcas.lista': 'marca',
+  'videos.lista': 'vídeo', 'sobreMim.paragrafos': 'parágrafo', 'cases.lista': 'case', 'diferenciais.lista': 'diferencial', 'marcas.lista': 'marca',
   'resultados.numeros': 'número', 'resultados.prints': 'print', 'resultados.depoimentos': 'depoimento',
   'comoTrabalho.incluso': 'item do "incluso"', 'valores.pacotes': 'pacote', 'valores.avulsos': 'item avulso',
 };

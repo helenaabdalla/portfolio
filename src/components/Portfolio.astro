@@ -11,7 +11,8 @@ import ComoTrabalho from './ComoTrabalho.astro';
 import Valores from './Valores.astro';
 import Contato from './Contato.astro';
 import SobreMim from './SobreMim.astro';
-import { c, videosDaGrade, chaveDoNicho, videoSobreMim, type Visual } from '../lib/site';
+import Cases from './Cases.astro';
+import { c, videosDaGrade, chaveDoNicho, videoSobreMim, casesDoSite, type Visual } from '../lib/site';
 
 interface Props {
   visual?: Visual;
@@ -48,7 +49,8 @@ const secoes = [
 // Botões do cabeçalho. "Sobre mim" ainda não tem seção: o link passa a funcionar quando ela existir.
 const menu = [
   { texto: 'Sobre mim', id: 'sobre-mim' },
-  { texto: 'Resultados', id: 'resultados' },
+  // Resultados leva para os cases (o primeiro case tem id "cases").
+  { texto: 'Resultados', id: 'cases' },
   { texto: 'Investimento', id: 'valores' },
 ];
 // Nicho do menu: leva para o grupo de vídeos daquele nicho, se existir; senão, para os vídeos.
@@ -105,6 +107,7 @@ const linkDoNicho = (nicho: string) => (nichosComVideo.has(chaveDoNicho(nicho)) 
   <main id="conteudo">
     <Topo />
     {videoSobreMim || (c.sobreMim?.mostrar && c.sobreMim.paragrafos.length > 0) ? <SobreMim /> : null}
+    {casesDoSite.length > 0 && <Cases />}
     {c.campanha?.mostrar && <Campanha />}
     {secoes.map(({ Componente }) => <Componente />)}
   </main>

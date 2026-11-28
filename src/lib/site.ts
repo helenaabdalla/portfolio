@@ -100,7 +100,23 @@ export const videoSobreMim = c.sobreMim?.mostrar && c.sobreMim.video
   ? { ...c.sobreMim.video, capa: c.sobreMim.video.capa || c.sobreMim.video.arquivo.replace(/\.mp4$/i, '.jpg') }
   : undefined;
 
+/** Cases que aparecem no site, com a capa do vídeo preenchida (mesmo nome do vídeo, em .jpg). */
+export const casesDoSite = c.cases?.mostrar
+  ? c.cases.lista.map((caso) => ({
+      ...caso,
+      video: caso.video && { ...caso.video, capa: caso.video.capa || caso.video.arquivo.replace(/\.mp4$/i, '.jpg') },
+    }))
+  : [];
+
 const arquivosDosVideos = [
+  ...casesDoSite.flatMap((caso, i) =>
+    caso.video
+      ? [
+          { nome: caso.video.arquivo, oQue: `o vídeo do case ${i + 1}` },
+          { nome: caso.video.capa, oQue: `a capa do vídeo do case ${i + 1}` },
+        ]
+      : [],
+  ),
   ...todosOsVideos.flatMap((v) => [
     { nome: v.arquivo, oQue: `o arquivo do vídeo ${v.numero}` },
     { nome: v.capa, oQue: `a capa do vídeo ${v.numero}` },

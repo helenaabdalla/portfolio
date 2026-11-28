@@ -1,0 +1,287 @@
+---
+// Cases: bloco escuro por trabalho em destaque, com marca, título, texto, vídeo, prints e métricas.
+// O conteúdo vem de src/data/creator.ts (campo `cases`).
+import { Picture } from 'astro:assets';
+import { casesDoSite, urlDoArquivo } from '../lib/site';
+---
+
+{
+  casesDoSite.map((caso, i) => (
+    <section class="case" id={i === 0 ? 'cases' : `case-${i + 1}`} aria-labelledby={`case-titulo-${i}`}>
+      <div class="recuo">
+        <div class="cabeca">
+          <div>
+            <p class="kicker">
+              <span>Case /</span>
+              {caso.logo ? (
+                <Picture src={caso.logo} alt={caso.marca} widths={[160, 320]} sizes="110px" formats={['avif', 'webp']} class="logo" />
+              ) : (
+                <span>{caso.marca}</span>
+              )}
+            </p>
+            <h2 id={`case-titulo-${i}`}>{caso.titulo}</h2>
+          </div>
+          {caso.texto && <p class="lateral">{caso.texto}</p>}
+        </div>
+
+        <div class="grade">
+          {caso.video && (
+            <figure class="peca">
+              <div class="midia tela">
+                <video
+                  class="video-case"
+                  preload="none"
+                  poster={urlDoArquivo(caso.video.capa)}
+                  data-arquivo={urlDoArquivo(caso.video.arquivo)}
+                  playsinline
+                  width="720"
+                  height="1280"
+                  aria-label={`Vídeo: ${caso.video.descricao}`}
+                />
+                <button class="tocar" type="button" aria-label={`Tocar o vídeo: ${caso.video.descricao}`}>
+                  <span class="circulo" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="18" height="18">
+                      <path d="M8 5.5v13l10.5-6.5z" fill="currentColor" />
+                    </svg>
+                  </span>
+                </button>
+                {caso.video.duracao && <span class="duracao">{caso.video.duracao}</span>}
+              </div>
+              {caso.video.legenda && <figcaption>{caso.video.legenda}</figcaption>}
+            </figure>
+          )}
+
+          {caso.imagens.map((img) => (
+            <figure class="peca">
+              <a class="midia print" href={img.imagem.src} target="_blank" rel="noopener" aria-label={`${img.descricao} (abre a imagem inteira)`}>
+                <Picture src={img.imagem} alt={img.descricao} widths={[320, 480, 740]} sizes="(min-width: 860px) 22vw, 80vw" formats={['avif', 'webp']} />
+              </a>
+              {img.legenda && <figcaption>{img.legenda}</figcaption>}
+            </figure>
+          ))}
+
+          {caso.metricas.length > 0 && (
+            <div class="metricas">
+              <p class="kicker">Resultados</p>
+              <dl>
+                {caso.metricas.map((m) => (
+                  <div>
+                    <dt>{m.legenda}</dt>
+                    <dd>{m.valor}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+  ))
+}
+
+<script>
+  // O vídeo só é baixado quando a pessoa toca no botão; aí toca com som e com os controles.
+  document.querySelectorAll<HTMLButtonElement>('.case .tocar').forEach((botao) => {
+    const video = botao.parentElement!.querySelector<HTMLVideoElement>('.video-case')!;
+    botao.addEventListener('click', () => {
+      if (!video.getAttribute('src')) video.src = video.dataset.arquivo!;
+      document.querySelectorAll('video').forEach((v) => v !== video && v.pause());
+      video.controls = true;
+      video.play().catch(() => {});
+      botao.hidden = true;
+      botao.parentElement!.querySelector('.duracao')?.remove();
+      video.focus();
+    });
+  });
+</script>
+
+<style>
+  .case {
+    --claro: var(--fundo);
+    margin-top: clamp(4rem, 11vw, 8rem);
+    padding-block: clamp(3.5rem, 8vw, 5.5rem);
+    background: var(--preto, var(--texto));
+    color: var(--claro);
+  }
+  .case :focus-visible {
+    outline-color: var(--claro);
+  }
+  .cabeca {
+    display: grid;
+    gap: 1.5rem;
+    margin-bottom: clamp(2rem, 5vw, 3rem);
+  }
+  .kicker {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 1.1rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--rosa, var(--claro));
+  }
+  .kicker :global(.logo) {
+    width: 92px;
+    height: 26px;
+    object-fit: cover;
+  }
+  h2 {
+    max-width: 16ch;
+    font-size: clamp(2rem, 5.5vw, 3.6rem);
+    line-height: 1.02;
+  }
+  .lateral {
+    max-width: 26rem;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--offwhite, var(--claro));
+  }
+  .grade {
+    display: grid;
+    gap: 2rem 1rem;
+  }
+  .peca {
+    display: grid;
+    gap: 0.75rem;
+    justify-self: center;
+    width: min(100%, 20rem);
+  }
+  .midia {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 9 / 16;
+    background: #1a1a1a;
+  }
+  .midia video,
+  .midia :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .print :global(img) {
+    object-position: top;
+    transition: transform 0.3s ease;
+  }
+  .print:hover :global(img) {
+    transform: scale(1.03);
+  }
+  .tocar {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+  .circulo {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border: 1.5px solid #fff;
+    border-radius: 50%;
+    background: rgb(0 0 0 / 0.35);
+    color: #fff;
+    transition: transform 0.15s ease;
+  }
+  .tocar[hidden] {
+    display: none;
+  }
+  .tocar:hover .circulo {
+    transform: scale(1.08);
+  }
+  .duracao {
+    position: absolute;
+    right: 0.6rem;
+    bottom: 0.6rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #fff;
+    text-shadow: 0 1px 4px rgb(0 0 0 / 0.6);
+    pointer-events: none;
+  }
+  figcaption {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--rosa, var(--claro));
+  }
+  .metricas {
+    align-self: center;
+    justify-self: center;
+    width: min(100%, 20rem);
+  }
+  .metricas .kicker {
+    margin-bottom: 1.5rem;
+  }
+  dl {
+    display: grid;
+    gap: 1.75rem;
+  }
+  dl div {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 0.2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid rgb(255 255 255 / 0.18);
+  }
+  dl div:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+  dd {
+    margin: 0;
+    font-family: var(--f-titulo);
+    font-size: clamp(2.75rem, 5vw, 3.75rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    color: var(--claro);
+  }
+  dt {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--offwhite, var(--claro));
+  }
+  /* Celular: os números vêm primeiro, antes do vídeo e dos prints. */
+  @media (max-width: 599px) {
+    .metricas {
+      order: -1;
+    }
+    dl {
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    dl div {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+    dd {
+      font-size: 1.9rem;
+    }
+  }
+  @media (min-width: 600px) {
+    .grade {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .peca,
+    .metricas {
+      width: 100%;
+    }
+  }
+  @media (min-width: 860px) {
+    .cabeca {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+      column-gap: 4rem;
+    }
+    .grade {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .metricas {
+      padding-left: 0.5rem;
+    }
+  }
+</style>
