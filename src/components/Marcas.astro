@@ -9,6 +9,9 @@ const comLogo = marcas.lista.filter((m) => m.logo);
 const semLogo = marcas.lista.filter((m) => !m.logo);
 // Cada logo leva ~3 segundos para passar: com mais marcas, a volta fica mais longa, na mesma velocidade.
 const duracao = Math.max(comLogo.length * 3, 20);
+// Feedbacks em 3 colunas: cada cartão vai na coluna escolhida em `coluna`; quem não tiver
+// coluna é distribuído em sequência (1, 2, 3, 1...). No celular as colunas ficam uma embaixo da outra.
+const colunas = [1, 2, 3].map((n) => marcas.avaliacoes.filter((a, i) => (a.coluna ?? (i % 3) + 1) === n));
 ---
 
 <section class="marcas" id="marcas" aria-labelledby="marcas-titulo">
@@ -49,8 +52,10 @@ const duracao = Math.max(comLogo.length * 3, 20);
 
   {
     marcas.avaliacoes.length > 0 ? (
-      <ul class="avaliacoes">
-        {marcas.avaliacoes.map((a) => (
+      <div class="avaliacoes">
+        {colunas.map((cartoes) => cartoes.length > 0 && (
+        <ul class="coluna">
+        {cartoes.map((a) => (
           <li>
             <div class="topo-cartao">
               {a.logo ? (
@@ -78,7 +83,9 @@ const duracao = Math.max(comLogo.length * 3, 20);
             )}
           </li>
         ))}
-      </ul>
+        </ul>
+        ))}
+      </div>
     ) : (
       import.meta.env.DEV && (
         <p class="reservado">
@@ -229,23 +236,31 @@ const duracao = Math.max(comLogo.length * 3, 20);
     font-weight: 600;
   }
 
-  /* Feedbacks em colunas, como um mural: cada cartão tem a altura do próprio texto. */
+  /* Feedbacks em 3 colunas fixas, como um mural: cada cartão tem a altura do próprio texto. */
   .avaliacoes {
-    columns: 3 17rem;
-    column-gap: 1rem;
+    display: grid;
+    gap: 1rem;
+    align-items: start;
     margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  }
+  .coluna {
+    display: grid;
+    gap: 1rem;
+  }
+  @media (min-width: 760px) {
+    .avaliacoes {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
   }
   .avaliacoes li {
     display: grid;
     gap: 0.9rem;
-    margin-bottom: 1rem;
     padding: 1.25rem 1.4rem 1.4rem;
     border: 1px solid var(--linha);
     border-radius: 14px;
     /* Cartões em creme, para se destacarem do fundo off-white da seção. */
     background: var(--fundo);
     box-shadow: 0 6px 18px rgb(0 0 0 / 0.05);
-    break-inside: avoid;
   }
   .topo-cartao {
     display: flex;

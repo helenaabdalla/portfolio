@@ -271,36 +271,40 @@ export default defineCreator({
     ],
     // Feedbacks das marcas, abaixo da linha de logos. Para cada um:
     //   marca, texto (opcional), estrelas (1 a 5, opcional), logo (src/imagens) e fundoLogo (cor do círculo)
-    // A ordem aqui é a ordem no mural (preenche as colunas de cima para baixo, da esquerda para a direita).
+    // coluna: em qual coluna do mural o cartão fica no computador (1, 2 ou 3). Dentro da coluna, vale a ordem daqui.
     avaliacoes: [
       {
         marca: 'Zespri',
+        coluna: 1,
         logo: 'marca-2.jpg',
         estrelas: 5,
         texto: 'Parabéns pelo vídeo! Você construiu uma narrativa excelente, começando com um problema muito real e relatable que prende a atenção na hora. A forma como você apresentou o Kiwi Zespri™ Vita SunGold™ como uma descoberta pessoal foi perfeita e alinhada com a missão, soando autêntica e não como uma propaganda. A demonstração do produto, mostrando o corte, a cor e sua reação ao sabor doce, foi muito eficaz. Você cumpriu todos os objetivos com naturalidade e o resultado foi um conteúdo de alta qualidade, persuasivo e com grande potencial de conexão com o público. Ótimo trabalho!',
       },
       {
         marca: 'Mais Shopping',
+        coluna: 2,
         logo: 'marca-14.png',
         estrelas: 5,
         texto: 'Gostamos muito do conteúdo entregue pela Helena. Ela compreendeu com clareza o briefing da campanha e conseguiu traduzi-lo em um material bem alinhado à proposta. Ela também trouxe sugestões que complementaram o conteúdo, além de ter sido pontual com a entrega e acessível para correções. A comunicação foi leve, autêntica e compatível com o público-alvo da campanha.',
       },
       {
         marca: 'YouShine',
+        coluna: 2,
         logo: 'marca-20.jpg',
         estrelas: 5,
         texto: 'Muito boa a entrega. Criativa, boa edição e ótimo roteiro. Recomendo!',
       },
       {
         marca: 'Mercado Livre',
+        coluna: 3,
         logo: 'marca-23.jpg',
         zoomLogo: 1.45,
         texto: 'A novidade é que o Mercado Livre quer renovar a campanha com você para o mês de Dezembro! O que me diz? Vamos com tudo? Você mandou muito bem nos conteúdos, seguiu o cronograma e prazos certinhos, entendeu o briefing e pegou o jeito rápido! Creio que dessa vez será mais fácil.',
       },
-      { marca: 'CCXP', logo: 'marca-7.jpg', texto: 'Entregou demais com essas fotos!! Amei 😍' },
-      { marca: 'Naturallis', logo: 'marca-5.jpg', fundoLogo: '#7FB277', texto: 'Oii Helena, boa noite!! Ficou ótimo, aprovado :)' },
-      { marca: 'Solidarizando', logo: 'marca-4.jpg', texto: 'Ficou muito bom!!!!' },
-      { marca: 'Salvatore', logo: 'marca-18.jpg', fundoLogo: '#F1EDE2', zoomLogo: 1.3, estrelas: 5 },
+      { marca: 'CCXP', coluna: 3, logo: 'marca-7.jpg', texto: 'Entregou demais com essas fotos!! Amei 😍' },
+      { marca: 'Naturallis', coluna: 3, logo: 'marca-5.jpg', fundoLogo: '#7FB277', texto: 'Oii Helena, boa noite!! Ficou ótimo, aprovado :)' },
+      { marca: 'Solidarizando', coluna: 2, logo: 'marca-4.jpg', texto: 'Ficou muito bom!!!!' },
+      { marca: 'Salvatore', coluna: 1, logo: 'marca-18.jpg', fundoLogo: '#F1EDE2', zoomLogo: 1.3, estrelas: 5 },
     ],
   },
 

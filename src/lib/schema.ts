@@ -244,6 +244,8 @@ export const esquema = z
             fundoLogo: cor,
             // Aumenta o logo dentro do círculo (1 = normal, 1.3 = 30% maior).
             zoomLogo: z.number(erro('', 'o zoom do logo precisa ser um número, ex.: 1.3')).min(0.5).max(2).default(1),
+            // Em qual coluna do mural o cartão aparece no computador (1, 2 ou 3).
+            coluna: z.union([z.literal(1), z.literal(2), z.literal(3)], erro('', 'a coluna precisa ser 1, 2 ou 3')).optional(),
             // Nota de 1 a 5 (opcional).
             estrelas: z.number(erro('', 'as estrelas precisam ser um número de 1 a 5')).int().min(1).max(5).optional(),
           }),
