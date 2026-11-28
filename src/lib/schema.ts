@@ -156,6 +156,7 @@ export const esquema = z
           z.strictObject({
             marca: texto('faltou a marca do {item}'),
             logo: imagem('do logo').optional(),
+            logoQuadrado: sim(false),
             titulo: texto('faltou o título do {item}'),
             texto: opcional,
             video: z
@@ -178,6 +179,7 @@ export const esquema = z
                 }),
               )
               .default([]),
+            metricasTitulo: opcional,
             metricas: z.array(z.strictObject({ valor: texto('faltou o valor da métrica'), legenda: texto('faltou a legenda da métrica') })).default([]),
           }),
         )

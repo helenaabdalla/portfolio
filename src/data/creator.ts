@@ -141,6 +141,31 @@ export default defineCreator({
           { valor: '+23 mil', legenda: 'likes' },
         ],
       },
+      {
+        marca: 'Zespri',
+        logo: 'zespri-logo.jpg',
+        // true para logo quadrado com fundo claro: aparece num quadradinho branco.
+        logoQuadrado: true,
+        titulo: 'Parece doce,\nmas é fruta.',
+        texto: 'A Zespri me desafiou a contar a história de quem só lembra da vitamina C quando fica resfriado. O vídeo foi escolhido como entrega destaque pela Pikko Creators, e a marca levou prata no Effie Latam com seus conteúdos.',
+        video: {
+          arquivo: 'zespri-kiwi.mp4',
+          capa: 'zespri-kiwi.jpg',
+          duracao: '0:56',
+          legenda: 'Vídeo · Kiwi Zespri Vita SunGold',
+          descricao: 'Vídeo de Helena Abdalla para o Kiwi Zespri Vita SunGold',
+        },
+        imagens: [
+          { imagem: 'zespri-1.jpeg', legenda: 'Destaque · Pikko Creators', descricao: 'Post da Pikko Creators comemorando a prata da Zespri no Effie Latam, com o vídeo de @lenaabdalla' },
+          { imagem: 'feedback-zespri.jpeg', legenda: 'Feedback · 5 estrelas', descricao: 'Avaliação de 5 estrelas da missão, elogiando a narrativa autêntica e a demonstração do produto' },
+        ],
+        // Título acima dos destaques (se ficar vazio, aparece "Resultados").
+        metricasTitulo: 'Reconhecimento',
+        metricas: [
+          { valor: 'Destaque', legenda: 'entrega escolhida pela Pikko Creators' },
+          { valor: 'Prata', legenda: 'para a Zespri no Effie Latam' },
+        ],
+      },
     ],
   },
 

@@ -14,7 +14,14 @@ import { casesDoSite, urlDoArquivo } from '../lib/site';
             <p class="kicker">
               <span>Case /</span>
               {caso.logo ? (
-                <Picture src={caso.logo} alt={caso.marca} widths={[160, 320]} sizes="110px" formats={['avif', 'webp']} class="logo" />
+                <Picture
+                  src={caso.logo}
+                  alt={caso.marca}
+                  widths={caso.logoQuadrado ? [96, 192] : [160, 320]}
+                  sizes={caso.logoQuadrado ? '48px' : '110px'}
+                  formats={['avif', 'webp']}
+                  class:list={['logo', { quadrado: caso.logoQuadrado }]}
+                />
               ) : (
                 <span>{caso.marca}</span>
               )}
@@ -56,7 +63,7 @@ import { casesDoSite, urlDoArquivo } from '../lib/site';
 
           {caso.imagens.map((img) => (
             <figure class="peca">
-              <a class="midia print" href={img.imagem.src} target="_blank" rel="noopener" aria-label={`${img.descricao} (abre a imagem inteira)`}>
+              <a class:list={['midia print', { deitada: img.imagem.width / img.imagem.height > 0.7 }]} href={img.imagem.src} target="_blank" rel="noopener" aria-label={`${img.descricao} (abre a imagem inteira)`}>
                 <Picture src={img.imagem} alt={img.descricao} widths={[320, 480, 740]} sizes="(min-width: 860px) 22vw, 80vw" formats={['avif', 'webp']} />
               </a>
               {img.legenda && <figcaption>{img.legenda}</figcaption>}
@@ -65,12 +72,12 @@ import { casesDoSite, urlDoArquivo } from '../lib/site';
 
           {caso.metricas.length > 0 && (
             <div class="metricas">
-              <p class="kicker">Resultados</p>
+              <p class="kicker">{caso.metricasTitulo || 'Resultados'}</p>
               <dl>
                 {caso.metricas.map((m) => (
                   <div>
                     <dt>{m.legenda}</dt>
-                    <dd>{m.valor}</dd>
+                    <dd class:list={{ longo: m.valor.length > 7 }}>{m.valor}</dd>
                   </div>
                 ))}
               </dl>
@@ -127,6 +134,32 @@ import { casesDoSite, urlDoArquivo } from '../lib/site';
     width: 92px;
     height: 26px;
     object-fit: cover;
+  }
+  /* Logo quadrado de fundo claro: num quadradinho branco com cantos arredondados. */
+  .kicker :global(.logo.quadrado) {
+    width: 48px;
+    height: 48px;
+    padding: 3px;
+    border-radius: 8px;
+    background: #fff;
+    object-fit: contain;
+  }
+  /* Dois cases seguidos: viram um bloco preto só, separados por uma linha fina. */
+  .case + .case {
+    margin-top: 0;
+    border-top: 1px solid rgb(255 255 255 / 0.14);
+  }
+  /* Print deitado (mais largo que alto): aparece inteiro, centralizado, sem cortar. */
+  .print.deitada {
+    display: grid;
+    place-items: center;
+  }
+  .print.deitada :global(img) {
+    height: auto;
+    object-fit: contain;
+  }
+  dd.longo {
+    font-size: clamp(2rem, 3.2vw, 2.6rem);
   }
   /* No celular a letra diminui para cada linha do título caber inteira. */
   h2 {
@@ -297,8 +330,17 @@ import { casesDoSite, urlDoArquivo } from '../lib/site';
       padding-bottom: 0;
       border-bottom: 0;
     }
+    dl div {
+      justify-content: flex-end;
+    }
+    dl {
+      align-items: start;
+    }
     dd {
       font-size: 1.9rem;
+    }
+    dd.longo {
+      font-size: 1.6rem;
     }
   }
   @media (min-width: 600px) {
