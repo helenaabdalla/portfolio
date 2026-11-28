@@ -120,7 +120,8 @@ export default defineCreator({
         marca: 'Netflix',
         // Logo em src/imagens (opcional).
         logo: 'netflix-logo.jpg',
-        titulo: 'Você conhece a história do brinco?',
+        // Use \n para quebrar a linha do título onde quiser.
+        titulo: 'Você conhece a\nhistória do brinco?',
         texto: 'A Netflix me convidou para divulgar a série "O lado bom de ser traída". No vídeo, um gancho prende a atenção logo de cara e as cenas conectam histórias de traição do dia a dia, criando identificação com quem assiste.',
         video: {
           arquivo: 'netflix-serie.mp4',

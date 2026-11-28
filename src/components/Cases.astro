@@ -19,7 +19,9 @@ import { casesDoSite, urlDoArquivo } from '../lib/site';
                 <span>{caso.marca}</span>
               )}
             </p>
-            <h2 id={`case-titulo-${i}`}>{caso.titulo}</h2>
+            <h2 id={`case-titulo-${i}`}>
+              {caso.titulo.split('\n').map((linha) => <span>{linha}</span>)}
+            </h2>
           </div>
           {caso.texto && <p class="lateral">{caso.texto}</p>}
         </div>
@@ -40,10 +42,11 @@ import { casesDoSite, urlDoArquivo } from '../lib/site';
                 />
                 <button class="tocar" type="button" aria-label={`Tocar o vídeo: ${caso.video.descricao}`}>
                   <span class="circulo" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" width="18" height="18">
+                    <svg viewBox="0 0 24 24" width="26" height="26">
                       <path d="M8 5.5v13l10.5-6.5z" fill="currentColor" />
                     </svg>
                   </span>
+                  <span class="assistir" aria-hidden="true">Assistir</span>
                 </button>
                 {caso.video.duracao && <span class="duracao">{caso.video.duracao}</span>}
               </div>
@@ -125,15 +128,22 @@ import { casesDoSite, urlDoArquivo } from '../lib/site';
     height: 26px;
     object-fit: cover;
   }
+  /* No celular a letra diminui para cada linha do título caber inteira. */
   h2 {
-    max-width: 16ch;
-    font-size: clamp(2rem, 5.5vw, 3.6rem);
+    font-size: min(clamp(1.8rem, 4.2vw, 3.4rem), calc((100vw - 2.5rem) / 13.6));
     line-height: 1.02;
+  }
+  /* Cada linha do título fica inteira (as quebras são as do creator.ts). */
+  h2 span {
+    display: block;
+    white-space: nowrap;
   }
   .lateral {
     max-width: 26rem;
     font-size: 0.95rem;
     line-height: 1.7;
+    text-align: justify;
+    hyphens: auto;
     color: var(--offwhite, var(--claro));
   }
   .grade {
@@ -166,25 +176,54 @@ import { casesDoSite, urlDoArquivo } from '../lib/site';
   .print:hover :global(img) {
     transform: scale(1.03);
   }
+  /* Vídeo do case: borda branca, para se destacar dos prints. */
+  .tela {
+    border: 3px solid #fff;
+  }
+  /* Botão de play: círculo branco cheio com o triângulo preto e a palavra "Assistir",
+     sobre um leve escurecido, para ficar claro que dá para clicar. */
   .tocar {
     position: absolute;
     inset: 0;
-    display: grid;
-    place-items: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
     border: 0;
-    background: transparent;
+    background: rgb(0 0 0 / 0.18);
     cursor: pointer;
+    transition: background-color 0.15s ease;
+  }
+  .tocar:hover {
+    background: rgb(0 0 0 / 0.32);
   }
   .circulo {
     display: grid;
     place-items: center;
-    width: 3rem;
-    height: 3rem;
-    border: 1.5px solid #fff;
+    width: 4.5rem;
+    height: 4.5rem;
+    padding-left: 4px;
     border-radius: 50%;
-    background: rgb(0 0 0 / 0.35);
-    color: #fff;
+    background: #fff;
+    color: #000;
+    box-shadow: 0 6px 24px rgb(0 0 0 / 0.35);
     transition: transform 0.15s ease;
+    animation: chamar 2.4s ease-in-out infinite;
+  }
+  @keyframes chamar {
+    0%, 100% { box-shadow: 0 6px 24px rgb(0 0 0 / 0.35), 0 0 0 0 rgb(255 255 255 / 0.55); }
+    50% { box-shadow: 0 6px 24px rgb(0 0 0 / 0.35), 0 0 0 12px rgb(255 255 255 / 0); }
+  }
+  .assistir {
+    padding: 0.2rem 0.7rem;
+    border-radius: 999px;
+    background: rgb(0 0 0 / 0.55);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
   }
   .tocar[hidden] {
     display: none;
@@ -273,7 +312,8 @@ import { casesDoSite, urlDoArquivo } from '../lib/site';
   }
   @media (min-width: 860px) {
     .cabeca {
-      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-columns: auto minmax(16rem, 26rem);
+      justify-content: space-between;
       align-items: end;
       column-gap: 4rem;
     }
