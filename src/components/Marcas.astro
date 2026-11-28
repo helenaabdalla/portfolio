@@ -1,77 +1,208 @@
 ---
-// Marcas com quem já trabalhou. Com logo, viram cartões brancos (funcionam em qualquer tema
-// e com logos coloridos); sem nenhum logo, aparecem só os nomes.
+// Marcas e avaliações: número em destaque, logos em círculos andando em carrossel (em loop)
+// e, abaixo, os feedbacks das marcas. O conteúdo vem de src/data/creator.ts (campo `marcas`).
 import { Image } from 'astro:assets';
-import Cabecalho from './Cabecalho.astro';
 import { c } from '../lib/site';
 
 const marcas = c.marcas!;
-const temLogo = marcas.lista.some((m) => m.logo);
+const comLogo = marcas.lista.filter((m) => m.logo);
+const semLogo = marcas.lista.filter((m) => !m.logo);
+// Cada logo leva ~3 segundos para passar: com mais marcas, a volta fica mais longa, na mesma velocidade.
+const duracao = Math.max(comLogo.length * 3, 20);
 ---
 
-<section class="secao recuo" id="marcas" aria-labelledby="marcas-titulo">
-  <Cabecalho rotulo="Marcas" titulo={marcas.titulo} id="marcas-titulo" />
+<section class="secao recuo marcas" id="marcas" aria-labelledby="marcas-titulo">
+  <div class="cabeca">
+    <h2 id="marcas-titulo">{marcas.titulo}</h2>
+    {
+      marcas.destaqueNumero && (
+        <p class="destaque">
+          <strong>{marcas.destaqueNumero}</strong>
+          {marcas.destaqueTexto && <span>{marcas.destaqueTexto}</span>}
+        </p>
+      )
+    }
+  </div>
+
   {
-    temLogo ? (
-      <ul class="cartoes">
-        {marcas.lista.map((m) => (
-          <li>{m.logo ? <Image src={m.logo} alt={m.nome} height={56} densities={[1, 2]} /> : <span>{m.nome}</span>}</li>
+    comLogo.length > 0 && (
+      <div class="carrossel" style={`--duracao:${duracao}s`}>
+        <div class="trilho">
+          {[0, 1].map((copia) => (
+            <ul class="fila" aria-hidden={copia === 1 ? 'true' : undefined}>
+              {comLogo.map((m) => (
+                <li
+                  class:list={['circulo', m.ajuste, { claro: !m.fundo || m.fundo.toUpperCase() === '#FFFFFF' }]}
+                  style={`--fundo-logo:${m.fundo ?? '#FFFFFF'};--zoom:${m.zoom}`}
+                >
+                  <Image src={m.logo!} alt={copia === 0 ? m.nome : ''} widths={[160, 320]} sizes="160px" format="webp" loading="lazy" />
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
+      </div>
+    )
+  }
+  {semLogo.length > 0 && <p class="nomes">{semLogo.map((m) => m.nome).join(' · ')}</p>}
+
+  {
+    marcas.avaliacoes.length > 0 ? (
+      <ul class="avaliacoes">
+        {marcas.avaliacoes.map((a) => (
+          <li>
+            <blockquote>
+              <p>“{a.texto}”</p>
+            </blockquote>
+            {(a.autor || a.marca) && <p class="quem">{[a.autor, a.marca].filter(Boolean).join(' · ')}</p>}
+          </li>
         ))}
       </ul>
     ) : (
-      <ul class="nomes">
-        {marcas.lista.map((m) => (
-          <li>{m.nome}</li>
-        ))}
-      </ul>
+      import.meta.env.DEV && (
+        <p class="reservado">
+          Espaço reservado para os feedbacks das marcas. Este aviso só aparece no seu computador, não no site publicado.
+        </p>
+      )
     )
   }
 </section>
 
 <style>
-  .cartoes {
+  .cabeca {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
-    gap: 0.75rem;
+    gap: 1.25rem;
+    margin-bottom: clamp(2rem, 4vw, 2.75rem);
   }
-  .cartoes li {
+  h2 {
+    font-size: clamp(2.2rem, 6vw, 3.75rem);
+    line-height: 1.02;
+  }
+  .destaque {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+  }
+  .destaque strong {
+    font-family: var(--f-titulo);
+    font-size: clamp(3.5rem, 9vw, 6rem);
+    font-weight: 800;
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+    color: var(--verde, var(--destaque));
+  }
+  .destaque span {
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    font-weight: 600;
+  }
+
+  /* Carrossel: duas cópias da fila lado a lado; a faixa anda metade do caminho e recomeça,
+     então a volta parece contínua. As pontas somem num degradê. */
+  .carrossel {
+    --tamanho: clamp(5.5rem, calc((min(100vw, 76rem) - 6 * 1.5rem) / 7), 9.5rem);
+    --vao: clamp(1rem, 2vw, 1.5rem);
+    overflow: hidden;
+    padding-block: 0.5rem;
+    mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  }
+  .trilho {
+    display: flex;
+    width: max-content;
+    animation: andar var(--duracao) linear infinite;
+  }
+  .carrossel:hover .trilho,
+  .carrossel:focus-within .trilho {
+    animation-play-state: paused;
+  }
+  @keyframes andar {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  .fila {
+    display: flex;
+    gap: var(--vao);
+    padding-right: var(--vao);
+  }
+  .circulo {
     display: grid;
     place-items: center;
-    aspect-ratio: 5 / 3;
-    padding: 1rem 1.25rem;
-    border: 1px solid var(--linha);
-    border-radius: max(var(--raio), 12px);
-    background: #fff;
-    color: #1a1a1a;
-    font-weight: 600;
-    text-align: center;
+    flex-shrink: 0;
+    width: var(--tamanho);
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 50%;
+    background: var(--fundo-logo);
   }
-  .cartoes :global(img) {
-    width: auto;
-    max-width: 100%;
-    height: auto;
-    max-height: 3.5rem;
+  .circulo.claro {
+    box-shadow: inset 0 0 0 1px var(--linha);
+  }
+  /* 'conter': o logo inteiro, com folga para não encostar na borda redonda. */
+  .circulo :global(img) {
+    width: 72%;
+    height: 72%;
     object-fit: contain;
+    transform: scale(var(--zoom));
+  }
+  /* 'cobrir': o logo preenche o círculo (logos redondos ou quadrados de fundo colorido). */
+  .circulo.cobrir :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  /* Quem pediu menos movimento no celular/computador: sem animação, a fila rola com o dedo. */
+  @media (prefers-reduced-motion: reduce) {
+    .carrossel {
+      overflow-x: auto;
+      mask-image: none;
+    }
+    .trilho {
+      animation: none;
+    }
+    .fila[aria-hidden] {
+      display: none;
+    }
   }
   .nomes {
-    font-family: var(--f-titulo);
-    font-weight: var(--peso-titulo);
-    font-size: calc(clamp(1.25rem, 3vw, 1.75rem) * var(--escala));
-    letter-spacing: var(--espaco-titulo);
-    text-transform: var(--caixa-titulo);
-    line-height: 1.4;
+    margin-top: 1.5rem;
+    font-weight: 600;
   }
-  .nomes li {
-    display: inline;
+
+  .avaliacoes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: 1rem;
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
   }
-  .nomes li:not(:last-child)::after {
-    content: ' · ' / '';
-    color: var(--destaque);
-    white-space: pre;
+  .avaliacoes li {
+    display: grid;
+    align-content: space-between;
+    gap: 1rem;
+    padding: 1.5rem;
+    border: 1px solid var(--linha);
+    background: var(--offwhite, var(--superficie));
   }
-  @media (max-width: 759px) {
-    .nomes {
-      text-align: center;
+  blockquote {
+    margin: 0;
+    line-height: 1.7;
+  }
+  .quem {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--verde, var(--destaque));
+  }
+  .reservado {
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+    padding: 2.5rem 1.5rem;
+    border: 2px dashed var(--salvia, var(--linha));
+    color: var(--suave);
+    text-align: center;
+  }
+  @media (min-width: 860px) {
+    .cabeca {
+      grid-template-columns: 1fr auto;
+      align-items: end;
     }
   }
 </style>

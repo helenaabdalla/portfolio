@@ -237,8 +237,40 @@ export default defineCreator({
   // em cartões brancos; sem logo, aparece o nome.
   marcas: {
     mostrar: true,
-    titulo: 'Marcas com quem já trabalhei',
-    lista: [],
+    titulo: 'Marcas e avaliações',
+    destaqueNumero: '+100',
+    destaqueTexto: 'marcas trabalhadas.',
+    // Os logos aparecem em círculos, andando em carrossel. Para cada um:
+    //   fundo: cor do círculo (a mesma do fundo do logo; sem fundo = branco)
+    //   ajuste: 'cobrir' para logos redondos ou quadrados coloridos; 'conter' (padrão) para o resto
+    //   zoom: aumenta o logo dentro do círculo (1 = normal)
+    lista: [
+      { nome: 'Netflix', logo: 'marca-1.jpg', fundo: '#000000', zoom: 1.3 },
+      { nome: 'Zespri', logo: 'marca-2.jpg' },
+      { nome: 'Domidona', logo: 'marca-3.jpg', fundo: '#000000', ajuste: 'cobrir' },
+      { nome: 'Solidarizando', logo: 'marca-4.jpg' },
+      { nome: 'Naturallis', logo: 'marca-5.jpg', fundo: '#7FB277', zoom: 1.15 },
+      { nome: 'Prime Video', logo: 'marca-6.jpg' },
+      { nome: 'CCXP', logo: 'marca-7.jpg' },
+      { nome: 'Nestlé', logo: 'marca-8.jpg' },
+      { nome: 'Shein', logo: 'marca-9.jpg', ajuste: 'cobrir', zoom: 1.35 },
+      { nome: 'Sheglam', logo: 'marca-10.jpg', ajuste: 'cobrir', zoom: 1.08 },
+      { nome: "L'Oréal Paris Elseve", logo: 'marca-10.png', fundo: '#000000', zoom: 1.15 },
+      { nome: 'Garnier', logo: 'marca-11.jpg', zoom: 1.25 },
+      { nome: 'Dove', logo: 'marca-12.png' },
+      { nome: 'Nivea', logo: 'marca-13.png', ajuste: 'cobrir', zoom: 1.04 },
+      { nome: 'G Mais Shopping', logo: 'marca-14.png' },
+      { nome: 'Party Games', logo: 'marca-15.jpg' },
+      { nome: 'Círculo Pet', logo: 'marca-16.jpg' },
+      { nome: 'iFood', logo: 'marca-17.png', fundo: '#FF001B', ajuste: 'cobrir' },
+      { nome: 'Salvatore', logo: 'marca-18.jpg', fundo: '#F1EDE2', ajuste: 'cobrir' },
+      { nome: 'FK Partners', logo: 'marca-19.jpg', fundo: '#032C6E', ajuste: 'cobrir' },
+      { nome: 'YouShine', logo: 'marca-20.jpg', ajuste: 'cobrir', zoom: 1.25 },
+      { nome: 'JW Pei', logo: 'marca-21.png' },
+    ],
+    // Feedbacks das marcas. Aparecem abaixo da linha de logos assim que houver algum.
+    // Ex.: { texto: 'O vídeo ficou incrível...', autor: 'Nome da pessoa', marca: 'Nome da marca' },
+    avaliacoes: [],
   },
 
   // ── RESULTADOS ─────────────────────────────────────────────────────────────

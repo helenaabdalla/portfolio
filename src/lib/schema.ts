@@ -213,7 +213,28 @@ export const esquema = z
     }),
 
     marcas: secao('Marcas com quem já trabalhei', {
-      lista: z.array(z.strictObject({ nome: texto('faltou o nome da {item}'), logo: imagem('do logo').optional() })).default([]),
+      // Número grande e o texto ao lado dele (ex.: "+100" e "marcas trabalhadas.").
+      destaqueNumero: opcional,
+      destaqueTexto: opcional,
+      lista: z
+        .array(
+          z.strictObject({
+            nome: texto('faltou o nome da {item}'),
+            logo: imagem('do logo').optional(),
+            // Cor de fundo do círculo (padrão: branco). Use a mesma cor do fundo do logo.
+            fundo: cor,
+            // 'conter': o logo inteiro dentro do círculo, com folga. 'cobrir': o logo preenche o círculo
+            // (bom para logos que já são redondos ou quadrados de fundo colorido).
+            ajuste: z.enum(['conter', 'cobrir'], { error: 'o ajuste do logo precisa ser "conter" ou "cobrir"' }).default('conter'),
+            // Aumenta o logo dentro do círculo (1 = normal, 1.2 = 20% maior).
+            zoom: z.number(erro('', 'o zoom precisa ser um número, ex.: 1.2')).min(0.5).max(2).default(1),
+          }),
+        )
+        .default([]),
+      // Feedbacks das marcas (aparecem abaixo da linha de logos quando houver algum).
+      avaliacoes: z
+        .array(z.strictObject({ texto: texto('faltou o texto da {item}'), autor: opcional, marca: opcional }))
+        .default([]),
     }),
 
     resultados: secao('Resultados', {
@@ -295,7 +316,7 @@ const SECOES: Record<string, string> = {
   resultados: 'Resultados', comoTrabalho: 'Como trabalho', valores: 'Valores', contato: 'Contato', seo: 'SEO',
 };
 const ITENS: Record<string, string> = {
-  'videos.lista': 'vídeo', 'sobreMim.paragrafos': 'parágrafo', 'cases.lista': 'case', 'diferenciais.lista': 'diferencial', 'marcas.lista': 'marca',
+  'videos.lista': 'vídeo', 'sobreMim.paragrafos': 'parágrafo', 'cases.lista': 'case', 'diferenciais.lista': 'diferencial', 'marcas.lista': 'marca', 'marcas.avaliacoes': 'avaliação',
   'resultados.numeros': 'número', 'resultados.prints': 'print', 'resultados.depoimentos': 'depoimento',
   'comoTrabalho.incluso': 'item do "incluso"', 'valores.pacotes': 'pacote', 'valores.avulsos': 'item avulso',
 };

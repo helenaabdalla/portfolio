@@ -26,10 +26,11 @@ const tem = (secao: { mostrar: boolean } | undefined, ...listas: unknown[][]) =>
 const t = c.comoTrabalho;
 
 // `link`: aparece no menu do cabeçalho fixo.
+// Marcas vem logo depois dos cases.
 const secoes = [
+  { Componente: Marcas, id: 'marcas', mostrar: tem(c.marcas, c.marcas?.lista ?? []) },
   { Componente: Videos, id: 'videos', link: 'Vídeos', mostrar: tem(c.videos, videosDaGrade) },
   { Componente: Diferenciais, id: 'diferenciais', mostrar: tem(c.diferenciais, c.diferenciais?.lista ?? []) },
-  { Componente: Marcas, id: 'marcas', mostrar: tem(c.marcas, c.marcas?.lista ?? []) },
   {
     Componente: Resultados,
     id: 'resultados',
