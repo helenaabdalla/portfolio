@@ -11,7 +11,8 @@ const semLogo = marcas.lista.filter((m) => !m.logo);
 const duracao = Math.max(comLogo.length * 3, 20);
 ---
 
-<section class="secao recuo marcas" id="marcas" aria-labelledby="marcas-titulo">
+<section class="marcas" id="marcas" aria-labelledby="marcas-titulo">
+  <div class="recuo">
   <div class="cabeca">
     <h2 id="marcas-titulo">{marcas.titulo}</h2>
     {
@@ -66,9 +67,15 @@ const duracao = Math.max(comLogo.length * 3, 20);
       )
     )
   }
+  </div>
 </section>
 
 <style>
+  /* Faixa em off-white, de ponta a ponta da tela (nos outros temas, a cor dos cartões). */
+  .marcas {
+    padding-block: clamp(3rem, 7vw, 5rem);
+    background: var(--offwhite, var(--superficie));
+  }
   .cabeca {
     display: grid;
     gap: 1.25rem;
@@ -134,9 +141,11 @@ const duracao = Math.max(comLogo.length * 3, 20);
     overflow: hidden;
     border-radius: 50%;
     background: var(--fundo-logo);
+    /* Sombra leve: destaca cada círculo do fundo da seção. */
+    box-shadow: 0 4px 14px rgb(0 0 0 / 0.1);
   }
   .circulo.claro {
-    box-shadow: inset 0 0 0 1px var(--linha);
+    box-shadow: inset 0 0 0 1px var(--linha), 0 4px 14px rgb(0 0 0 / 0.1);
   }
   /* 'conter': o logo inteiro, com folga para não encostar na borda redonda. */
   .circulo :global(img) {
@@ -181,7 +190,8 @@ const duracao = Math.max(comLogo.length * 3, 20);
     gap: 1rem;
     padding: 1.5rem;
     border: 1px solid var(--linha);
-    background: var(--offwhite, var(--superficie));
+    /* Cartões em creme, para se destacarem do fundo off-white da seção. */
+    background: var(--fundo);
   }
   blockquote {
     margin: 0;

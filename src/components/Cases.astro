@@ -110,7 +110,8 @@ import { casesDoSite, urlDoArquivo } from '../lib/site';
     --claro: var(--fundo);
     margin-top: clamp(2.75rem, 7vw, 5rem);
     padding-block: clamp(3rem, 6vw, 4.5rem);
-    background: var(--preto, var(--texto));
+    /* Fundo no verde profundo da paleta (nos outros temas, na cor do texto). */
+    background: var(--verde, var(--texto));
     color: var(--claro);
   }
   .case :focus-visible {
@@ -128,7 +129,8 @@ import { casesDoSite, urlDoArquivo } from '../lib/site';
     margin-bottom: 1.1rem;
     font-size: 0.7rem;
     letter-spacing: 0.2em;
-    color: var(--rosa, var(--claro));
+    /* Letra pequena sobre o verde: off-white (o rosa ficaria difícil de ler nesse tamanho). */
+    color: var(--offwhite, var(--claro));
   }
   .kicker :global(.logo) {
     width: 92px;
@@ -144,7 +146,7 @@ import { casesDoSite, urlDoArquivo } from '../lib/site';
     background: #fff;
     object-fit: contain;
   }
-  /* Dois cases seguidos: viram um bloco preto só, separados por uma linha fina. */
+  /* Dois cases seguidos: viram um bloco só, separados por uma linha fina. */
   .case + .case {
     margin-top: 0;
     border-top: 1px solid rgb(255 255 255 / 0.14);
@@ -194,7 +196,7 @@ import { casesDoSite, urlDoArquivo } from '../lib/site';
     display: block;
     overflow: hidden;
     aspect-ratio: 9 / 16;
-    background: #1a1a1a;
+    background: rgb(0 0 0 / 0.22);
   }
   .midia video,
   .midia :global(img) {
@@ -213,7 +215,7 @@ import { casesDoSite, urlDoArquivo } from '../lib/site';
   .tela {
     border: 3px solid #fff;
   }
-  /* Botão de play: círculo branco cheio com o triângulo preto e a palavra "Assistir",
+  /* Botão de play: círculo rosa cheio com o triângulo preto e a palavra "Assistir",
      sobre um leve escurecido, para ficar claro que dá para clicar. */
   .tocar {
     position: absolute;
@@ -238,15 +240,15 @@ import { casesDoSite, urlDoArquivo } from '../lib/site';
     height: 4.5rem;
     padding-left: 4px;
     border-radius: 50%;
-    background: #fff;
+    background: var(--rosa, #fff);
     color: #000;
     box-shadow: 0 6px 24px rgb(0 0 0 / 0.35);
     transition: transform 0.15s ease;
     animation: chamar 2.4s ease-in-out infinite;
   }
   @keyframes chamar {
-    0%, 100% { box-shadow: 0 6px 24px rgb(0 0 0 / 0.35), 0 0 0 0 rgb(255 255 255 / 0.55); }
-    50% { box-shadow: 0 6px 24px rgb(0 0 0 / 0.35), 0 0 0 12px rgb(255 255 255 / 0); }
+    0%, 100% { box-shadow: 0 6px 24px rgb(0 0 0 / 0.35), 0 0 0 0 rgb(216 167 184 / 0.7); }
+    50% { box-shadow: 0 6px 24px rgb(0 0 0 / 0.35), 0 0 0 12px rgb(216 167 184 / 0); }
   }
   .assistir {
     padding: 0.2rem 0.7rem;
@@ -277,7 +279,7 @@ import { casesDoSite, urlDoArquivo } from '../lib/site';
   figcaption {
     font-size: 0.8rem;
     font-weight: 600;
-    color: var(--rosa, var(--claro));
+    color: var(--offwhite, var(--claro));
   }
   .metricas {
     align-self: center;
@@ -311,6 +313,12 @@ import { casesDoSite, urlDoArquivo } from '../lib/site';
     letter-spacing: -0.02em;
     white-space: nowrap;
     color: var(--claro);
+    /* Marcador rosa embaixo dos números em destaque. */
+    text-decoration: underline;
+    text-decoration-color: var(--rosa, currentColor);
+    text-decoration-thickness: 4px;
+    text-underline-offset: 0.18em;
+    text-decoration-skip-ink: none;
   }
   dt {
     font-size: 1rem;

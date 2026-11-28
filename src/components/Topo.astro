@@ -44,7 +44,8 @@ const temVideos = !!c.videos?.mostrar && videosDaGrade.length > 0;
   .topo {
     display: grid;
     --claro: var(--fundo);
-    --escuro: var(--preto, var(--texto));
+    /* Painel no verde profundo da paleta (nos outros temas, na cor do texto). */
+    --escuro: var(--verde, var(--texto));
   }
   .painel {
     display: flex;
@@ -62,7 +63,8 @@ const temVideos = !!c.videos?.mostrar && videosDaGrade.length > 0;
     margin-bottom: 1.5rem;
     font-size: 0.7rem;
     letter-spacing: 0.2em;
-    color: var(--rosa, var(--claro));
+    /* Letra pequena sobre o verde: off-white (o rosa ficaria difícil de ler nesse tamanho). */
+    color: var(--offwhite, var(--claro));
   }
   h1 {
     font-size: clamp(2rem, calc(100cqi / (var(--letras) * var(--letra))), 5.25rem);
@@ -92,15 +94,16 @@ const temVideos = !!c.videos?.mostrar && videosDaGrade.length > 0;
     gap: 1.25em;
     min-height: 3rem;
     padding: 0.8em 1.3em;
-    background: var(--offwhite, var(--claro));
-    color: var(--escuro);
+    /* Botão rosa com letra preta (bem legível); clareia para o off-white ao passar o mouse. */
+    background: var(--rosa, var(--claro));
+    color: var(--preto, var(--texto));
     font-size: 0.88rem;
     font-weight: 600;
     text-decoration: none;
     transition: background-color 0.15s ease;
   }
   .explorar:hover {
-    background: var(--rosa, var(--claro));
+    background: var(--offwhite, var(--claro));
   }
   .juntos {
     display: inline-flex;
