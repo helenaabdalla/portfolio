@@ -181,7 +181,8 @@ export default defineCreator({
     texto: 'Vídeos curtos para anúncio e redes sociais, separados por nicho.',
     // true: os vídeos tocam sem som enquanto aparecem na tela (a marca toca para ouvir).
     // false: ficam parados mostrando a capa até alguém tocar.
-    previaAutomatica: true,
+    // (Na seção por nicho, os vídeos ficam parados na capa, com o botão de play, até alguém tocar.)
+    previaAutomatica: false,
     // Para adicionar: coloque o vídeo original na pasta videos-originais e peça para comprimir.
     // Modelo de bloco:
     // {
@@ -193,7 +194,30 @@ export default defineCreator({
     //   duracao: '0:15',
     //   autoral: false, // true = gravado sem contrato com a marca
     // },
-    lista: [],
+    // Os nichos aparecem na ordem do menu "Explore" do topo. Um mesmo vídeo pode entrar em
+    // mais de um nicho (repita o bloco trocando o nicho).
+    lista: [
+      // Beleza
+      { arquivo: 'beleza-pele-dove.mp4', marca: 'Dove', nicho: 'Beleza', duracao: '0:52', autoral: false },
+      { arquivo: 'beleza-youshine.mp4', marca: 'YouShine', nicho: 'Beleza', duracao: '0:58', autoral: false },
+      // Moda
+      { arquivo: 'moda-acessorios-renner.mp4', marca: 'Renner', nicho: 'Moda', duracao: '0:42', autoral: false },
+      { arquivo: 'moda-roupa-salvatore.mp4', marca: 'Salvatore', nicho: 'Moda', duracao: '0:29', autoral: false },
+      // Tecnologia
+      { arquivo: 'moda-acessorios-renner.mp4', marca: 'Renner', nicho: 'Tecnologia', duracao: '0:42', autoral: false },
+      { arquivo: 'pet-circulo-pet.mp4', marca: 'Círculo Pet', nicho: 'Tecnologia', duracao: '0:45', autoral: false },
+      { arquivo: 'tecnologia-forest.mp4', marca: 'Forest', nicho: 'Tecnologia', duracao: '0:40', autoral: false },
+      { arquivo: 'tecnologia-sem-parar.mp4', marca: 'Sem Parar', nicho: 'Tecnologia', duracao: '0:30', autoral: false },
+      // Pet
+      { arquivo: 'pet-circulo-pet.mp4', marca: 'Círculo Pet', nicho: 'Pet', duracao: '0:45', autoral: false },
+      { arquivo: 'pet-pov-ifood.mp4', marca: 'iFood', nicho: 'Pet', duracao: '0:37', autoral: false },
+      { arquivo: 'pet-racao-premier-pet.mp4', marca: 'Premier Pet', nicho: 'Pet', duracao: '0:31', autoral: false },
+      { arquivo: 'pet-solidarizando.mp4', marca: 'Solidarizando', nicho: 'Pet', duracao: '0:53', autoral: false },
+      // Experiência
+      { arquivo: 'experiencia-mais-shopping.mp4', marca: 'Mais Shopping', nicho: 'Experiência', duracao: '1:09', autoral: false },
+      // Gastronomia (mesmo vídeo do case Zespri)
+      { arquivo: 'zespri-kiwi.mp4', marca: 'Zespri', nicho: 'Gastronomia', duracao: '0:56', autoral: false },
+    ],
   },
 
   // ── CAMPANHA SAZONAL ───────────────────────────────────────────────────────

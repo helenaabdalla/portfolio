@@ -83,7 +83,8 @@ const video = z
       .regex(/^[a-z0-9][a-z0-9._-]*\.(jpg|jpeg|png|webp)$/i, { error: 'a capa do {item} precisa ser .jpg, sem espaço nem acento' })
       .optional(),
     marca: texto('faltou a marca ou o produto do {item}'),
-    formato: texto('faltou o formato do {item} (ex.: "Unboxing", "Review", "Tutorial")'),
+    // Opcional: aparece ao lado da marca, embaixo do vídeo (ex.: "Unboxing", "Review").
+    formato: opcional,
     duracao: texto('faltou a duração do {item} (ex.: "0:32")').regex(/^\d{1,2}:[0-5]\d$/, {
       error: 'a duração do {item} precisa ser minutos:segundos, ex.: "0:32"',
     }),

@@ -6,7 +6,7 @@ interface Props {
   video: Video;
 }
 const { video } = Astro.props;
-const descricao = `${video.formato} para ${video.marca}, ${video.duracao}`;
+const descricao = `${video.formato ? `${video.formato} para ` : "Vídeo para "}${video.marca}, ${video.duracao}`;
 const previa = !!c.videos?.previaAutomatica;
 ---
 
@@ -42,7 +42,7 @@ const previa = !!c.videos?.previaAutomatica;
   <span class="duracao">{video.duracao}</span>
   <figcaption>
     <strong>{video.marca}</strong>
-    <span>{video.formato}</span>
+    {video.formato && <span>{video.formato}</span>}
   </figcaption>
 </figure>
 

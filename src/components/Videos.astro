@@ -1,54 +1,63 @@
 ---
-// Vídeos verticais. Com 2 nichos ou mais, aparecem separados por nicho (todos abertos, um
-// bloco embaixo do outro), com atalhos no alto que acompanham a rolagem.
-import Cabecalho from './Cabecalho.astro';
-import VideoCard from './VideoCard.astro';
-import { c, videosDaGrade, chaveDoNicho, type Video } from '../lib/site';
+// Vídeos por nicho: um bloco por nicho, na ordem do menu "Explore" do cabeçalho
+// (c.topo.nichosDoMenu), com 4 vídeos por linha no computador. Cada vídeo mostra só a capa
+// e um botão de play; ao tocar, o botão some e o vídeo toca com som e controles.
+import { c, videosDaGrade, chaveDoNicho, urlDoArquivo, type Video } from '../lib/site';
 
-const v = c.videos!;
-
-// Agrupa na ordem em que os nichos aparecem na lista; vídeos sem nicho vão para o fim.
+// Agrupa os vídeos por nicho, na ordem em que aparecem na lista.
 const grupos = new Map<string, { nome: string; chave: string; videos: Video[] }>();
 for (const video of videosDaGrade) {
   const chave = video.nicho ? chaveDoNicho(video.nicho) : 'outros';
   if (!grupos.has(chave)) grupos.set(chave, { nome: video.nicho || 'Outros vídeos', chave, videos: [] });
   grupos.get(chave)!.videos.push(video);
 }
-const lista = [...grupos.values()].sort((a, b) => Number(a.chave === 'outros') - Number(b.chave === 'outros'));
-const porNicho = lista.length >= 2;
-const quantos = (n: number) => `${n} ${n === 1 ? 'vídeo' : 'vídeos'}`;
+// Ordem dos blocos: a do menu "Explore"; nichos fora do menu vêm depois; "outros" por último.
+const ordemDoMenu = c.topo.nichosDoMenu.map(chaveDoNicho);
+const posicao = (chave: string) => {
+  const i = ordemDoMenu.indexOf(chave);
+  return chave === 'outros' ? Infinity : i === -1 ? ordemDoMenu.length : i;
+};
+const lista = [...grupos.values()].sort((a, b) => posicao(a.chave) - posicao(b.chave));
+// O nome que aparece no título é o do menu (ex.: "Pet"), se o nicho estiver lá.
+const nomeDoMenu = (g: { nome: string; chave: string }) => c.topo.nichosDoMenu.find((n) => chaveDoNicho(n) === g.chave) ?? g.nome;
+const descricao = (v: Video) => `${v.formato ? `${v.formato} para ` : 'Vídeo para '}${v.marca}, ${v.duracao}`;
 ---
 
-<section class="secao recuo" id="videos" aria-labelledby="videos-titulo">
-  <Cabecalho rotulo="Portfólio" titulo={v.titulo} id="videos-titulo" />
-  {v.texto && <p class="texto">{v.texto}</p>}
-  {
-    porNicho && (
-      <nav class="atalhos" aria-label="Ir para um nicho">
-        <ul>
-          {lista.map((g) => (
-            <li>
-              <a href={`#nicho-${g.chave}`}>
-                {g.nome} <span>{g.videos.length}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-    )
-  }
+<section class="videos" id="videos" aria-label="Vídeos por nicho">
   {
     lista.map((g) => (
-      <div class="grupo" id={porNicho ? `nicho-${g.chave}` : undefined}>
-        {porNicho && (
-          <h3>
-            {g.nome} <span>{quantos(g.videos.length)}</span>
-          </h3>
-        )}
+      <div class="secao recuo nicho" id={`nicho-${g.chave}`} aria-labelledby={`titulo-${g.chave}`}>
+        <h2 id={`titulo-${g.chave}`}>{nomeDoMenu(g)}</h2>
         <ul class="grade">
-          {g.videos.map((video) => (
+          {g.videos.map((v) => (
             <li>
-              <VideoCard video={video} />
+              <figure class="peca">
+                <div class="tela">
+                  <video
+                    class="video-nicho"
+                    preload="none"
+                    poster={urlDoArquivo(v.capa)}
+                    data-arquivo={urlDoArquivo(v.arquivo)}
+                    playsinline
+                    width="720"
+                    height="1280"
+                    aria-label={`Vídeo: ${descricao(v)}`}
+                  />
+                  <button class="tocar" type="button" aria-label={`Tocar o vídeo: ${descricao(v)}`}>
+                    <span class="circulo" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="20" height="20">
+                        <path d="M8 5.5v13l10.5-6.5z" fill="currentColor" />
+                      </svg>
+                    </span>
+                  </button>
+                  <span class="duracao" aria-hidden="true">{v.duracao}</span>
+                  {v.autoral && <span class="selo">Conteúdo autoral</span>}
+                </div>
+                <figcaption>
+                  <strong>{v.marca}</strong>
+                  {v.formato && <span> · {v.formato}</span>}
+                </figcaption>
+              </figure>
             </li>
           ))}
         </ul>
@@ -57,108 +66,119 @@ const quantos = (n: number) => `${n} ${n === 1 ? 'vídeo' : 'vídeos'}`;
   }
 </section>
 
+<script>
+  // O vídeo só é baixado quando a pessoa toca no play; aí o botão some e o vídeo toca com som,
+  // pausando qualquer outro vídeo da página.
+  document.querySelectorAll<HTMLButtonElement>('.nicho .tocar').forEach((botao) => {
+    const tela = botao.parentElement!;
+    const video = tela.querySelector<HTMLVideoElement>('.video-nicho')!;
+    botao.addEventListener('click', () => {
+      if (!video.getAttribute('src')) video.src = video.dataset.arquivo!;
+      document.querySelectorAll('video').forEach((v) => v !== video && v.pause());
+      video.controls = true;
+      video.play().catch(() => {});
+      botao.hidden = true;
+      tela.querySelector('.duracao')?.remove();
+      video.focus();
+    });
+  });
+</script>
+
 <style>
-  .texto {
-    max-width: 34rem;
-    margin: -0.75rem 0 1.5rem;
-    color: var(--suave);
+  h2 {
+    margin-bottom: clamp(1.5rem, 3vw, 2rem);
+    font-size: clamp(2rem, 5vw, 3.25rem);
+    line-height: 1.02;
   }
-  /* Atalhos dos nichos. No computador ficam presos abaixo do cabeçalho enquanto a marca rola. */
-  .atalhos ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-  }
-  .atalhos a {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35em;
-    min-height: 2.4rem;
-    padding: 0.45em 1em;
-    border: 1px solid var(--linha);
-    border-radius: 999px;
-    font-size: 0.9rem;
-    text-decoration: none;
-    white-space: nowrap;
-    transition: border-color 0.15s ease;
-  }
-  .atalhos a:hover {
-    border-color: var(--texto);
-  }
-  .atalhos span {
-    font-size: 0.8em;
-    color: var(--suave);
-    font-variant-numeric: tabular-nums;
-  }
-  .grupo {
-    /* O título do nicho para logo abaixo do cabeçalho fixo. */
-    scroll-margin-top: 5rem;
-  }
-  .grupo + .grupo {
-    margin-top: clamp(2.5rem, 6vw, 3.5rem);
-  }
-  .atalhos + .grupo {
-    margin-top: 1.75rem;
-  }
-  h3 {
-    display: flex;
-    align-items: baseline;
-    gap: 0.6rem;
-    margin-bottom: 1rem;
-    font-size: calc(clamp(1.4rem, 3.5vw, 1.9rem) * var(--escala));
-  }
-  h3 span {
-    font-family: var(--f-corpo);
-    font-size: 0.8rem;
-    font-weight: 400;
-    letter-spacing: 0;
-    text-transform: none;
-    color: var(--suave);
-  }
+  /* 2 vídeos por linha no celular, 4 no computador. */
   .grade {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.75rem;
+    gap: clamp(0.75rem, 2vw, 1.25rem);
   }
-  @media (max-width: 759px) {
-    .texto {
-      margin-inline: auto;
-      text-align: center;
-    }
-    h3 {
-      justify-content: center;
-    }
-    .atalhos ul {
-      justify-content: center;
-    }
-    .atalhos a {
-      min-height: 2.25rem;
-      font-size: 0.85rem;
-    }
-  }
-  @media (min-width: 760px) {
-    .atalhos {
-      position: sticky;
-      top: 3.75rem;
-      z-index: 5;
-      margin-inline: calc(-1 * clamp(1rem, 5vw, 3rem));
-      padding: 0.6rem clamp(1rem, 5vw, 3rem);
-      background: var(--fundo);
-    }
-    .grupo {
-      scroll-margin-top: 8.5rem;
-    }
-  }
-  /* 2 colunas no celular e 4 a partir do tablet: um nicho com 4 vídeos fecha a linha certinho. */
-  @media (min-width: 640px) {
+  @media (min-width: 860px) {
     .grade {
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 1rem;
     }
   }
-  @media (min-width: 1024px) {
-    .grade {
-      gap: 1.25rem;
-    }
+  .peca {
+    display: grid;
+    gap: 0.6rem;
+  }
+  .tela {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 9 / 16;
+    border-radius: 6px;
+    background: var(--superficie);
+  }
+  video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  /* Botão de play: círculo translúcido com borda branca, no meio do vídeo. */
+  .tocar {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    border: 0;
+    background: rgb(0 0 0 / 0.08);
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+  }
+  .tocar:hover {
+    background: rgb(0 0 0 / 0.22);
+  }
+  .tocar[hidden] {
+    display: none;
+  }
+  .circulo {
+    display: grid;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    padding-left: 3px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: rgb(0 0 0 / 0.35);
+    color: #fff;
+    transition: transform 0.15s ease, background-color 0.15s ease;
+  }
+  .tocar:hover .circulo {
+    transform: scale(1.08);
+    background: var(--rosa, rgb(0 0 0 / 0.5));
+    color: #000;
+  }
+  .tocar:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: -6px;
+  }
+  .duracao {
+    position: absolute;
+    right: 0.6rem;
+    bottom: 0.55rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #fff;
+    text-shadow: 0 1px 4px rgb(0 0 0 / 0.7);
+    pointer-events: none;
+  }
+  .selo {
+    position: absolute;
+    top: 0.6rem;
+    left: 0.6rem;
+    padding: 0.2em 0.6em;
+    border-radius: 999px;
+    background: rgb(0 0 0 / 0.6);
+    color: #fff;
+    font-size: 0.68rem;
+    font-weight: 600;
+    pointer-events: none;
+  }
+  figcaption {
+    font-size: 0.85rem;
   }
 </style>
