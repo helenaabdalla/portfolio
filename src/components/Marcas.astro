@@ -78,18 +78,27 @@ const duracao = Math.max(comLogo.length * 3, 20);
   }
   .cabeca {
     display: grid;
-    gap: 1.25rem;
+    gap: 1.75rem;
     margin-bottom: clamp(2rem, 4vw, 2.75rem);
   }
   h2 {
     font-size: clamp(2.2rem, 6vw, 3.75rem);
     line-height: 1.02;
   }
+  /* O número fica numa linha própria, abaixo do título, com uma barrinha rosa ao lado:
+     assim não se lê como continuação do título. */
+  /* Box com o número em cima e "marcas trabalhadas." logo abaixo: separa o destaque do título. */
   .destaque {
     display: flex;
-    align-items: baseline;
-    gap: 0.6rem;
-    flex-wrap: wrap;
+    flex-direction: column;
+    gap: 0.35rem;
+    justify-self: start;
+    width: fit-content;
+    padding: 1.1rem 1.6rem 1.2rem;
+    border: 1px solid var(--linha);
+    border-radius: 14px;
+    background: var(--fundo);
+    box-shadow: 0 6px 18px rgb(0 0 0 / 0.06);
   }
   .destaque strong {
     font-family: var(--f-titulo);
@@ -102,6 +111,30 @@ const duracao = Math.max(comLogo.length * 3, 20);
   .destaque span {
     font-size: clamp(1rem, 2vw, 1.25rem);
     font-weight: 600;
+  }
+  /* Computador: título à esquerda e o box do número à direita, na mesma altura (economiza espaço). */
+  @media (min-width: 860px) {
+    .cabeca {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+    .destaque {
+      flex-shrink: 0;
+    }
+    h2 {
+      font-size: clamp(2rem, 3.9vw, 3.25rem);
+    }
+    .destaque strong {
+      font-size: clamp(3rem, 6vw, 4.75rem);
+    }
+  }
+  /* Tela larga: o título cabe inteiro numa linha só. */
+  @media (min-width: 1100px) {
+    h2 {
+      white-space: nowrap;
+    }
   }
 
   /* Carrossel: duas cópias da fila lado a lado; a faixa anda metade do caminho e recomeça,
@@ -208,11 +241,5 @@ const duracao = Math.max(comLogo.length * 3, 20);
     border: 2px dashed var(--salvia, var(--linha));
     color: var(--suave);
     text-align: center;
-  }
-  @media (min-width: 860px) {
-    .cabeca {
-      grid-template-columns: 1fr auto;
-      align-items: end;
-    }
   }
 </style>
