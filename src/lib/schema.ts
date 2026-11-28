@@ -233,7 +233,21 @@ export const esquema = z
         .default([]),
       // Feedbacks das marcas (aparecem abaixo da linha de logos quando houver algum).
       avaliacoes: z
-        .array(z.strictObject({ texto: texto('faltou o texto da {item}'), autor: opcional, marca: opcional }))
+        .array(
+          z.strictObject({
+            // Texto do feedback (opcional: uma avaliação pode ter só as estrelas).
+            texto: opcional,
+            autor: opcional,
+            marca: opcional,
+            // Logo da marca (arquivo em src/imagens) e a cor do círculo dele.
+            logo: imagem('do logo').optional(),
+            fundoLogo: cor,
+            // Aumenta o logo dentro do círculo (1 = normal, 1.3 = 30% maior).
+            zoomLogo: z.number(erro('', 'o zoom do logo precisa ser um número, ex.: 1.3')).min(0.5).max(2).default(1),
+            // Nota de 1 a 5 (opcional).
+            estrelas: z.number(erro('', 'as estrelas precisam ser um número de 1 a 5')).int().min(1).max(5).optional(),
+          }),
+        )
         .default([]),
     }),
 
