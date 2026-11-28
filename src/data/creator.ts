@@ -86,6 +86,30 @@ export default defineCreator({
     },
   },
 
+  // ── SOBRE MIM ──────────────────────────────────────────────────────────────
+  // Logo abaixo do topo: texto à esquerda e um vídeo vertical à direita.
+  sobreMim: {
+    mostrar: true,
+    // Título grande da seção.
+    titulo: 'Sobre mim',
+    // Opcional: frase pequena acima do título (ex.: 'Prazer, Helena.').
+    rotulo: '',
+    // Um item por parágrafo.
+    paragrafos: [
+      'Crio conteúdos UGC e também atuo como influencer. Tenho especialização em Direção de Arte, pela Belas Artes, e MBA em Marketing, pela USP. Minha formação e paixão por criação trazem aos meus vídeos um olhar sensível, crítico e assertivo.',
+      'Gosto de explorar como os seus concorrentes se posicionam no mercado, e entender o que tem viralizado e chamado a atenção das pessoas. Criar vídeos e fotos é mais do que um trabalho: é uma paixão unida de diversão.',
+    ],
+    // Bloco abaixo da linha: um título curto e um texto.
+    destaqueTitulo: 'Por que investir em UGC?',
+    destaqueTexto: 'As pessoas valorizam experiências que ajudam a tomar decisões. É nesse cenário que o UGC ganha força: por meio de conteúdos criativos e estratégicos, apresento produtos de forma estética e visual, destaco os diferenciais e desperto no consumidor a vontade de conhecer e experimentar.',
+    // Vídeo ao lado do texto (arquivo gerado pelo "npm run comprimir", na pasta public/videos).
+    video: {
+      arquivo: 'criadora-ugc.mp4',
+      capa: 'criadora-ugc.jpg',
+      descricao: 'Helena Abdalla lendo um livro na frente de uma estante',
+    },
+  },
+
   // ── VÍDEOS ─────────────────────────────────────────────────────────────────
   // Para adicionar um vídeo: coloque o arquivo original na pasta videos-originais e rode
   // "npm run comprimir". No modo 'local' ele já salva em public/videos; no modo 'r2', envie

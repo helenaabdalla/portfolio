@@ -1,0 +1,215 @@
+---
+// Sobre mim: texto à esquerda e um vídeo vertical à direita, num cartão com o perfil do Instagram.
+// O conteúdo vem de src/data/creator.ts (campo `sobreMim`).
+import { Picture } from 'astro:assets';
+import { c, urlDoArquivo, videoSobreMim } from '../lib/site';
+
+const s = c.sobreMim!;
+const perfil = c.contato.instagram?.replace(/^@/, '');
+---
+
+<section class="secao recuo sobre" id="sobre-mim" aria-labelledby="sobre-titulo">
+  <div class="texto">
+    {s.rotulo && <p class="kicker">{s.rotulo}</p>}
+    <h2 id="sobre-titulo">{s.titulo}</h2>
+    <div class="paragrafos">
+      {s.paragrafos.map((p) => <p>{p}</p>)}
+    </div>
+    {
+      (s.destaqueTitulo || s.destaqueTexto) && (
+        <div class="destaque">
+          {s.destaqueTitulo && <h3>{s.destaqueTitulo}</h3>}
+          {s.destaqueTexto && <p>{s.destaqueTexto}</p>}
+        </div>
+      )
+    }
+  </div>
+
+  {
+    videoSobreMim && (
+      <figure class="cartao">
+        {perfil && (
+          <figcaption class="perfil">
+            <Picture src={c.topo.foto} alt="" widths={[72]} sizes="36px" formats={['avif', 'webp']} class="avatar" />
+            <span>
+              <strong>{perfil}</strong>
+              <span>{c.topo.nome} · UGC creator</span>
+            </span>
+          </figcaption>
+        )}
+        <div class="tela">
+          <video
+            class="video-sobre"
+            preload="none"
+            poster={urlDoArquivo(videoSobreMim.capa)}
+            data-arquivo={urlDoArquivo(videoSobreMim.arquivo)}
+            playsinline
+            muted
+            loop
+            width="720"
+            height="1280"
+            aria-label={`Vídeo: ${videoSobreMim.descricao}`}
+          />
+          <button class="som" type="button" aria-pressed="false">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+              <path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" />
+              <path class="onda" d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              <path class="mudo" d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+            <span class="rotulo-som">Ativar som</span>
+          </button>
+        </div>
+      </figure>
+    )
+  }
+</section>
+
+<script>
+  // Só carrega o vídeo quando ele aparece na tela; toca sem som, em loop. O botão liga e desliga o som.
+  const video = document.querySelector<HTMLVideoElement>('.video-sobre');
+  const botao = document.querySelector<HTMLButtonElement>('.sobre .som');
+  if (video && botao) {
+    const parado = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const carregar = () => {
+      if (!video.getAttribute('src')) video.src = video.dataset.arquivo!;
+    };
+    new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          carregar();
+          if (!parado || !video.muted) video.play().catch(() => {});
+        } else video.pause();
+      },
+      { threshold: 0.4 },
+    ).observe(video);
+
+    botao.addEventListener('click', () => {
+      carregar();
+      video.muted = !video.muted;
+      if (!video.muted) {
+        // Pausa os outros vídeos da página para não tocarem dois sons juntos.
+        document.querySelectorAll('video').forEach((v) => v !== video && v.pause());
+        video.play().catch(() => {});
+      }
+      botao.setAttribute('aria-pressed', String(!video.muted));
+      botao.querySelector('.rotulo-som')!.textContent = video.muted ? 'Ativar som' : 'Desativar som';
+    });
+  }
+</script>
+
+<style>
+  .sobre {
+    display: grid;
+    gap: clamp(2.5rem, 6vw, 4rem);
+    align-items: center;
+  }
+  .kicker {
+    margin-bottom: 1rem;
+  }
+  h2 {
+    font-size: clamp(2.2rem, 6vw, 3.75rem);
+    line-height: 1.02;
+  }
+  .paragrafos {
+    display: grid;
+    gap: 1.1rem;
+    max-width: 38rem;
+    margin-top: clamp(1.5rem, 3vw, 2rem);
+    line-height: 1.75;
+  }
+  .destaque {
+    max-width: 38rem;
+    margin-top: 1.75rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--salvia, var(--linha));
+  }
+  h3 {
+    margin-bottom: 0.6rem;
+    font-family: var(--f-corpo);
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .destaque p {
+    line-height: 1.75;
+  }
+
+  .cartao {
+    justify-self: center;
+    width: min(100%, 20rem);
+    overflow: hidden;
+    border: 1px solid var(--linha);
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 18px 40px -24px rgb(0 0 0 / 0.35);
+  }
+  .perfil {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.6rem 0.75rem;
+    color: #000;
+    font-size: 0.72rem;
+    line-height: 1.3;
+  }
+  .perfil :global(.avatar) {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: 50% 20%;
+  }
+  .perfil strong {
+    display: block;
+    font-size: 0.85rem;
+  }
+  .perfil span span {
+    color: #555;
+  }
+  .tela {
+    position: relative;
+    aspect-ratio: 9 / 16;
+    background: var(--preto, #000);
+  }
+  video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .som {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.25rem;
+    padding: 0.35rem 0.7rem;
+    border: 0;
+    border-radius: 6px;
+    background: rgb(0 0 0 / 0.72);
+    color: #fff;
+    font: inherit;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .som:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 2px;
+  }
+  .som[aria-pressed='false'] .onda,
+  .som[aria-pressed='true'] .mudo {
+    display: none;
+  }
+  @media (min-width: 860px) {
+    .sobre {
+      grid-template-columns: minmax(0, 1fr) 20rem;
+      column-gap: clamp(4rem, 12vw, 11rem);
+    }
+    .cartao {
+      justify-self: end;
+    }
+  }
+</style>

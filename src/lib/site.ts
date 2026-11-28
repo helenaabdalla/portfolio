@@ -95,10 +95,23 @@ const nichosUnicos = (videos: Video[]) => {
 export const nichosDosVideos = nichosUnicos(todosOsVideos);
 export const chaveDoNicho = (nicho = '') => normalizar(nicho).replace(/[^a-z0-9]+/g, '-');
 
-const arquivosDosVideos = todosOsVideos.flatMap((v) => [
-  { nome: v.arquivo, oQue: `o arquivo do vídeo ${v.numero}` },
-  { nome: v.capa, oQue: `a capa do vídeo ${v.numero}` },
-]);
+/** Vídeo da seção "Sobre mim": capa com o mesmo nome do vídeo, em .jpg, se não for informada. */
+export const videoSobreMim = c.sobreMim?.mostrar && c.sobreMim.video
+  ? { ...c.sobreMim.video, capa: c.sobreMim.video.capa || c.sobreMim.video.arquivo.replace(/\.mp4$/i, '.jpg') }
+  : undefined;
+
+const arquivosDosVideos = [
+  ...todosOsVideos.flatMap((v) => [
+    { nome: v.arquivo, oQue: `o arquivo do vídeo ${v.numero}` },
+    { nome: v.capa, oQue: `a capa do vídeo ${v.numero}` },
+  ]),
+  ...(videoSobreMim
+    ? [
+        { nome: videoSobreMim.arquivo, oQue: 'o vídeo do "Sobre mim"' },
+        { nome: videoSobreMim.capa, oQue: 'a capa do vídeo do "Sobre mim"' },
+      ]
+    : []),
+];
 
 // A Cloudflare não publica arquivo com mais de 25 MB. Usamos 24 MB para ter folga.
 const LIMITE_POR_ARQUIVO = 24 * 1024 * 1024;

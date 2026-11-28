@@ -134,6 +134,22 @@ export const esquema = z
         .prefault({}),
     }),
 
+    sobreMim: secao('Sobre mim', {
+      rotulo: opcional,
+      paragrafos: z.array(texto('o {item} está vazio')).default([]),
+      destaqueTitulo: opcional,
+      destaqueTexto: opcional,
+      video: z
+        .strictObject({
+          arquivo: texto('faltou o nome do arquivo do vídeo').regex(/^[a-z0-9][a-z0-9._-]*\.mp4$/i, {
+            error: 'o arquivo do vídeo precisa terminar em .mp4 e não pode ter espaço nem acento (use o nome que o "npm run comprimir" gerou)',
+          }),
+          capa: opcional,
+          descricao: texto('faltou descrever o vídeo em poucas palavras (é lido em voz alta para pessoas cegas)'),
+        })
+        .optional(),
+    }),
+
     videos: secao('Vídeos', {
       texto: opcional,
       previaAutomatica: sim(true),
@@ -239,11 +255,11 @@ export type Conteudo = z.output<typeof esquema>;
 const SECOES: Record<string, string> = {
   modoExemplo: 'Modo exemplo', endereco: 'Endereço do site', modoDosVideos: 'Modo dos vídeos', urlDosVideos: 'URL dos vídeos',
   tema: 'Tema', cores: 'Cores',
-  topo: 'Topo', videos: 'Vídeos', campanha: 'Campanha', diferenciais: 'Diferenciais', marcas: 'Marcas',
+  topo: 'Topo', sobreMim: 'Sobre mim', videos: 'Vídeos', campanha: 'Campanha', diferenciais: 'Diferenciais', marcas: 'Marcas',
   resultados: 'Resultados', comoTrabalho: 'Como trabalho', valores: 'Valores', contato: 'Contato', seo: 'SEO',
 };
 const ITENS: Record<string, string> = {
-  'videos.lista': 'vídeo', 'diferenciais.lista': 'diferencial', 'marcas.lista': 'marca',
+  'videos.lista': 'vídeo', 'sobreMim.paragrafos': 'parágrafo', 'diferenciais.lista': 'diferencial', 'marcas.lista': 'marca',
   'resultados.numeros': 'número', 'resultados.prints': 'print', 'resultados.depoimentos': 'depoimento',
   'comoTrabalho.incluso': 'item do "incluso"', 'valores.pacotes': 'pacote', 'valores.avulsos': 'item avulso',
 };

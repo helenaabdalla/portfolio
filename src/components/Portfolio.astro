@@ -10,7 +10,8 @@ import Resultados from './Resultados.astro';
 import ComoTrabalho from './ComoTrabalho.astro';
 import Valores from './Valores.astro';
 import Contato from './Contato.astro';
-import { c, videosDaGrade, chaveDoNicho, type Visual } from '../lib/site';
+import SobreMim from './SobreMim.astro';
+import { c, videosDaGrade, chaveDoNicho, videoSobreMim, type Visual } from '../lib/site';
 
 interface Props {
   visual?: Visual;
@@ -103,6 +104,7 @@ const linkDoNicho = (nicho: string) => (nichosComVideo.has(chaveDoNicho(nicho)) 
   </header>
   <main id="conteudo">
     <Topo />
+    {videoSobreMim || (c.sobreMim?.mostrar && c.sobreMim.paragrafos.length > 0) ? <SobreMim /> : null}
     {c.campanha?.mostrar && <Campanha />}
     {secoes.map(({ Componente }) => <Componente />)}
   </main>
