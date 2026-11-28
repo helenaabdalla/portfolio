@@ -134,6 +134,12 @@ const perfil = c.contato.instagram?.replace(/^@/, '');
   .destaque p {
     line-height: 1.75;
   }
+  /* Parágrafos justificados, com hifenização para não abrir buracos entre as palavras. */
+  .paragrafos p,
+  .destaque p {
+    text-align: justify;
+    hyphens: auto;
+  }
 
   .cartao {
     justify-self: center;
