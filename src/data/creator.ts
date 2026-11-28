@@ -48,7 +48,8 @@ export default defineCreator({
   //   'rosa'      → tons de rosa com ameixa
   //   'terra'     → linho, marrom e verde-oliva, ar natural
   //   'alviverde' → verde e branco de time de futebol, topo verde com fio dourado
-  tema: 'alviverde',
+  //   'helena'    → paleta da Helena: creme, preto, verde profundo, rosa antigo e sálvia
+  tema: 'helena',
 
   // Opcional: troca as cores do tema. Use o formato '#RRGGBB'.
   // O build confere se o texto continua fácil de ler (contraste) e avisa se não estiver.
@@ -67,6 +68,15 @@ export default defineCreator({
     nicho: 'Tech, Beleza, Moda, Pets e Experiências',
     // Bio curta: 2 ou 3 frases sobre o que você cria.
     bio: 'Criação de vídeos e fotos UGC para transformar seu produto em conteúdos fáceis de assistir. Meu objetivo é levar conversas criativas e sinceras que unam marcas e pessoas.',
+    // O que aparece depois do nome, em letras pequenas.
+    cargo: 'UGC Creator & Influencer',
+    // Frase grande do topo. Cada item é uma linha.
+    frase: ['Sua marca.', 'Meu olhar.', 'Conteúdo que conecta.'],
+    // Texto logo abaixo da frase. Se ficar vazio, aparece a bio.
+    subtitulo: 'Histórias pensadas nos mínimos detalhes para o seu público se ver, se encantar e escolher você.',
+    // Nichos da linha "Explore" do cabeçalho. Quando houver vídeos com o mesmo nicho,
+    // o link leva direto para eles.
+    nichosDoMenu: ['Beleza', 'Moda', 'Tecnologia', 'Pet', 'Experiência', 'Gastronomia'],
     botao: {
       // Texto do botão principal.
       texto: 'Quero um orçamento',

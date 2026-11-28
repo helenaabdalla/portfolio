@@ -10,7 +10,7 @@ import Resultados from './Resultados.astro';
 import ComoTrabalho from './ComoTrabalho.astro';
 import Valores from './Valores.astro';
 import Contato from './Contato.astro';
-import { c, linkPrincipal, videosDaGrade, type Visual } from '../lib/site';
+import { c, videosDaGrade, chaveDoNicho, type Visual } from '../lib/site';
 
 interface Props {
   visual?: Visual;
@@ -43,6 +43,16 @@ const secoes = [
   { Componente: Valores, id: 'valores', link: 'Valores', mostrar: tem(c.valores, c.valores?.pacotes ?? [], c.valores?.avulsos ?? []) },
   { Componente: Contato, id: 'contato', link: 'Contato', mostrar: true },
 ].filter((s) => s.mostrar);
+
+// Botões do cabeçalho. "Sobre mim" ainda não tem seção: o link passa a funcionar quando ela existir.
+const menu = [
+  { texto: 'Sobre mim', id: 'sobre-mim' },
+  { texto: 'Resultados', id: 'resultados' },
+  { texto: 'Investimento', id: 'valores' },
+];
+// Nicho do menu: leva para o grupo de vídeos daquele nicho, se existir; senão, para os vídeos.
+const nichosComVideo = new Set(videosDaGrade.map((v) => (v.nicho ? chaveDoNicho(v.nicho) : '')));
+const linkDoNicho = (nicho: string) => (nichosComVideo.has(chaveDoNicho(nicho)) ? `#nicho-${chaveDoNicho(nicho)}` : '#videos');
 ---
 
 <Base visual={visual} indexar={indexar}>
@@ -59,18 +69,37 @@ const secoes = [
   }
   <header class="barra">
     <div class="recuo conteudo-barra">
-      <a class="nome" href="#">{c.topo.nome}</a>
-      <nav aria-label="Seções do portfólio">
+      <a class="marca" href="#">
+        <span class="nome">{c.topo.nome}</span>
+        {c.topo.cargo && <span class="cargo">{c.topo.cargo}</span>}
+      </a>
+      <nav class="menu" aria-label="Seções do portfólio">
         <ul>
-          {secoes.filter((s) => s.link).map((s) => (
+          {menu.map((m) => (
             <li>
-              <a href={`#${s.id}`}>{s.link}</a>
+              <a href={`#${m.id}`}>{m.texto}</a>
             </li>
           ))}
         </ul>
       </nav>
-      <a class="botao" href={linkPrincipal}>{c.topo.botao.texto}</a>
+      <a class="criar" href="#contato">Vamos criar? <span aria-hidden="true">↗</span></a>
     </div>
+    {
+      c.topo.nichosDoMenu.length > 0 && (
+        <div class="recuo nichos">
+          <nav aria-label="Nichos">
+            <span class="explore" aria-hidden="true">Explore</span>
+            <ul>
+              {c.topo.nichosDoMenu.map((n) => (
+                <li>
+                  <a href={linkDoNicho(n)}>{n}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+      )
+    }
   </header>
   <main id="conteudo">
     <Topo />
@@ -118,50 +147,148 @@ const secoes = [
     outline-offset: -4px;
   }
   /* Cabeçalho que acompanha a rolagem, com o nome e o botão de contato sempre à mão. */
+  /* Cabeçalho em duas linhas: nome + botões em cima, nichos embaixo.
+     No celular ele rola junto com a página, para não ocupar a tela; no computador, fica fixo. */
   .barra {
-    position: sticky;
-    top: 0;
     z-index: 10;
     border-bottom: 1px solid var(--linha);
     background: var(--fundo);
   }
   .conteudo-barra {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 1rem;
-    min-height: 3.75rem;
+    gap: 0.75rem 1.5rem;
+    padding-block: 1rem;
+  }
+  .marca {
+    display: grid;
+    gap: 0.3rem;
+    min-width: 0;
+    text-decoration: none;
   }
   .nome {
-    overflow: hidden;
     font-family: var(--f-titulo);
     font-weight: var(--peso-titulo);
-    font-size: calc(1.2rem * var(--escala));
-    letter-spacing: var(--espaco-titulo);
-    text-transform: var(--caixa-titulo);
-    text-decoration: none;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    font-size: 1.15rem;
+    line-height: 1.1;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
   }
-  nav {
-    display: none;
+  .cargo {
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
   }
-  nav ul {
+  .menu {
+    order: 3;
+    width: 100%;
+  }
+  .menu ul,
+  .nichos ul {
     display: flex;
-    gap: 1.75rem;
+    gap: 0.5rem 1.5rem;
+    overflow-x: auto;
+    scrollbar-width: none;
   }
-  nav a {
-    font-size: 0.9rem;
+  .menu a,
+  .nichos a {
+    display: inline-block;
+    padding-block: 0.35rem;
+    font-size: 0.88rem;
+    white-space: nowrap;
     text-decoration: none;
   }
-  nav a:hover {
+  .menu a:hover,
+  .nichos a:hover {
     text-decoration: underline;
+    text-decoration-color: var(--rosa, currentColor);
+    text-decoration-thickness: 2px;
   }
-  .barra .botao {
+  .criar {
+    display: inline-flex;
     flex-shrink: 0;
-    min-height: 2.5rem;
-    padding: 0.55em 1.1em;
+    align-items: center;
+    gap: 0.9em;
+    min-height: 2.75rem;
+    padding: 0.6em 1.2em;
+    background: var(--preto, var(--texto));
+    color: var(--fundo);
     font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.15s ease;
+  }
+  .criar:hover {
+    background: var(--verde, var(--destaque));
+  }
+  .nichos {
+    border-top: 1px solid var(--salvia, var(--linha));
+  }
+  .nichos nav {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding-block: 0.6rem;
+  }
+  .explore {
+    flex-shrink: 0;
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--suave);
+  }
+  .nichos ul {
+    flex: 1;
+  }
+  .nichos a {
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  /* Celular: nome e "Vamos criar?" lado a lado. */
+  @media (max-width: 479px) {
+    .conteudo-barra {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 0.6rem 0.75rem;
+    }
+    .menu {
+      grid-column: 1 / -1;
+    }
+    .nome {
+      font-size: 1rem;
+    }
+    .cargo {
+      font-size: 0.55rem;
+      letter-spacing: 0.12em;
+    }
+    .criar {
+      gap: 0.5em;
+      padding-inline: 0.85em;
+      font-size: 0.82rem;
+    }
+  }
+  @media (min-width: 900px) {
+    .barra {
+      position: sticky;
+      top: 0;
+    }
+    .menu {
+      order: 0;
+      width: auto;
+      margin-left: auto;
+    }
+    .menu ul {
+      gap: 1.75rem;
+    }
+    .nichos ul {
+      justify-content: space-between;
+    }
   }
   .rodape {
     display: flex;
@@ -179,11 +306,6 @@ const secoes = [
       flex-direction: column;
       align-items: center;
       text-align: center;
-    }
-  }
-  @media (min-width: 900px) {
-    nav {
-      display: block;
     }
   }
 </style>

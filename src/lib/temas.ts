@@ -14,6 +14,8 @@ export const FONTES = {
   dmSans: { nome: 'DM Sans', pesos: [400, 600], italico: false, generica: 'sans-serif' },
   barlowCondensed: { nome: 'Barlow Condensed', pesos: [700], italico: true, generica: 'sans-serif' },
   barlow: { nome: 'Barlow', pesos: [400, 600], italico: false, generica: 'sans-serif' },
+  // O primeiro peso é o dos títulos (é o que a página pré-carrega).
+  montserrat: { nome: 'Montserrat', pesos: [800, 400, 600], italico: false, generica: 'sans-serif' },
 } as const;
 
 export type ChaveFonte = keyof typeof FONTES;
@@ -49,6 +51,12 @@ export const TEMAS = {
   alviverde: {
     fundo: '#F4F5F1', texto: '#0E2219', destaque: '#006437', titulo: 'barlowCondensed', corpo: 'barlow',
     peso: 700, caixa: 'uppercase', espacamento: '0.005em', raio: '4px', escala: 1.2, letra: 0.5, topoNaCampanha: true, corDoTopo: '#006437',
+  },
+  // Paleta da Helena: creme claro, preto, verde profundo, com rosa antigo, verde sálvia e off-white
+  // nos detalhes (essas três ficam em Base.astro, em html[data-tema='helena']).
+  helena: {
+    fundo: '#F7F4EE', texto: '#000000', destaque: '#59634E', titulo: 'montserrat', corpo: 'montserrat',
+    peso: 800, caixa: 'uppercase', espacamento: '-0.01em', raio: '0px', escala: 0.85, letra: 0.69, topoNaCampanha: false, corDoTopo: null,
   },
 } as const satisfies Record<
   string,

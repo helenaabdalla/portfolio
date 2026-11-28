@@ -1,129 +1,150 @@
 ---
-// Topo: nicho, nome, foto, bio e os botões de contato e de ver os vídeos.
+// Topo: painel escuro com o nome, a frase grande, o subtítulo e os botões; a foto ao lado.
+// A frase, o subtítulo e o cargo vêm de src/data/creator.ts (campo `topo`).
 import { Picture } from 'astro:assets';
 import { c, linkPrincipal, videosDaGrade } from '../lib/site';
 
-const [primeiro, ...resto] = c.topo.nome.trim().split(/\s+/);
-// O nome encolhe se tiver uma palavra muito comprida, para nunca sair da tela.
-const letras = Math.max(...c.topo.nome.split(/\s+/).map((p) => p.length), 4);
+const linhas = c.topo.frase.length > 0 ? c.topo.frase : [c.topo.nome];
+// A frase encolhe conforme a linha mais comprida, para cada linha caber inteira.
+const letras = Math.max(...linhas.map((l) => l.length), 8);
+const subtitulo = c.topo.subtitulo || c.topo.bio;
 const temVideos = !!c.videos?.mostrar && videosDaGrade.length > 0;
 ---
 
-<section class="topo" aria-labelledby="nome" style={`--letras:${letras}`}>
-<div class="recuo capa">
-  <div class="titulo">
-    <p class="kicker">Creator UGC · {c.topo.nicho}</p>
-    <h1 id="nome">{primeiro}{resto.length > 0 && <em>{resto.join(' ')}</em>}</h1>
+<section class="topo" aria-labelledby="topo-frase" style={`--letras:${letras}`}>
+  <div class="painel">
+    <div class="texto">
+      <p class="kicker">{c.topo.nome}{c.topo.cargo && ` / ${c.topo.cargo}`}</p>
+      <h1 id="topo-frase">
+        {linhas.map((l) => <span>{l}</span>)}
+      </h1>
+      <p class="subtitulo">{subtitulo}</p>
+      <div class="acoes">
+        <a class="explorar" href={temVideos ? '#videos' : '#contato'}>
+          Explore meu trabalho <span aria-hidden="true">⌄</span>
+        </a>
+        <a class="juntos" href={linkPrincipal}>Vamos criar juntos? <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
   </div>
   <figure class="foto">
     <Picture
       src={c.topo.foto}
       alt={c.topo.fotoDescricao}
-      widths={[360, 540, 720, 1080]}
-      sizes="(min-width: 860px) 34vw, 80vw"
+      widths={[480, 720, 960, 1440]}
+      sizes="(min-width: 860px) 42vw, 100vw"
       formats={['avif', 'webp']}
       loading="eager"
       fetchpriority="high"
     />
   </figure>
-  <div class="intro">
-    <p class="bio">{c.topo.bio}</p>
-    <div class="acoes">
-      <a class="botao" href={linkPrincipal}>{c.topo.botao.texto} <span aria-hidden="true">→</span></a>
-      {temVideos && <a class="ver" href="#videos">Ver vídeos <span aria-hidden="true">↓</span></a>}
-    </div>
-  </div>
-</div>
 </section>
 
 <style>
-  .capa {
+  .topo {
     display: grid;
-    gap: 1.75rem;
-    padding-top: clamp(2rem, 6vw, 4.5rem);
+    --claro: var(--fundo);
+    --escuro: var(--preto, var(--texto));
   }
-  .titulo {
-    /* O nome mede a própria coluna (100cqi) para nunca quebrar no meio da palavra. */
+  .painel {
+    display: flex;
+    align-items: center;
+    padding: clamp(3rem, 9vw, 5.5rem) clamp(1rem, 5vw, 3rem);
+    background: var(--escuro);
+    color: var(--claro);
+  }
+  .texto {
+    width: 100%;
+    /* A frase mede a própria coluna (100cqi) para cada linha caber sem quebrar. */
     container-type: inline-size;
   }
   .kicker {
-    margin-bottom: 0.9rem;
-    color: var(--suave);
+    margin-bottom: 1.5rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--rosa, var(--claro));
   }
   h1 {
-    font-size: min(calc(clamp(3rem, 13vw, 6.25rem) * var(--escala)), calc(100cqi / (var(--letras) * var(--letra))));
-    line-height: 0.95;
+    font-size: clamp(2rem, calc(100cqi / (var(--letras) * var(--letra))), 5.25rem);
+    line-height: 1.02;
+    letter-spacing: -0.01em;
   }
-  h1 em {
+  h1 span {
     display: block;
-    font-style: var(--italico);
-    color: var(--destaque);
   }
-  .foto {
-    width: min(80%, 22rem);
-  }
-  .foto :global(img) {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 4 / 5;
-    object-fit: cover;
-    border-radius: max(var(--raio), 16px);
-  }
-  .bio {
-    max-width: 32rem;
-    margin-bottom: 1.5rem;
-    font-size: 1.1rem;
+  .subtitulo {
+    max-width: 30rem;
+    margin-top: clamp(1.5rem, 3vw, 2rem);
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: var(--offwhite, var(--claro));
   }
   .acoes {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.75rem 1.5rem;
+    gap: 1rem 1.75rem;
+    margin-top: 2.25rem;
   }
-  .ver {
+  .explorar {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.25em;
+    min-height: 3rem;
+    padding: 0.8em 1.3em;
+    background: var(--offwhite, var(--claro));
+    color: var(--escuro);
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.15s ease;
+  }
+  .explorar:hover {
+    background: var(--rosa, var(--claro));
+  }
+  .juntos {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.9em;
+    min-height: 3rem;
+    font-size: 0.88rem;
     font-weight: 600;
     text-decoration: none;
   }
-  .ver:hover {
+  .juntos:hover {
     text-decoration: underline;
+    text-decoration-color: var(--rosa, currentColor);
+    text-decoration-thickness: 2px;
   }
-  /* Celular: tudo centralizado, com a foto no meio. */
-  @media (max-width: 859px) {
-    .capa {
-      justify-items: center;
-      text-align: center;
-    }
-    /* O nome precisa da largura toda: ele mede a coluna para escolher o tamanho. */
-    .titulo,
-    .intro {
-      justify-self: stretch;
-    }
-    .bio {
-      margin-inline: auto;
-    }
-    .acoes {
-      justify-content: center;
-    }
+  .painel :focus-visible {
+    outline-color: var(--claro);
+  }
+  .foto {
+    background: var(--offwhite, var(--superficie));
+  }
+  .foto :global(img) {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: 50% 25%;
   }
   @media (min-width: 860px) {
-    .capa {
-      grid-template-columns: 1.4fr 1fr;
-      grid-template-areas: 'titulo foto' 'intro foto';
-      column-gap: clamp(2rem, 5vw, 5rem);
-      align-items: end;
+    .topo {
+      grid-template-columns: 1.6fr 1fr;
+      min-height: min(40rem, calc(100svh - 7.5rem));
     }
-    .titulo {
-      grid-area: titulo;
+    /* O texto começa alinhado com o nome do cabeçalho. */
+    .painel {
+      padding-left: max(clamp(1rem, 5vw, 3rem), calc((100vw - 76rem) / 2));
+      padding-right: clamp(2rem, 4vw, 4rem);
     }
-    .foto {
-      grid-area: foto;
-      width: min(100%, 26rem);
-      justify-self: end;
-      align-self: center;
+    .foto :global(picture) {
+      display: block;
+      height: 100%;
     }
-    .intro {
-      grid-area: intro;
-      align-self: start;
+    .foto :global(img) {
+      aspect-ratio: auto;
     }
   }
 </style>

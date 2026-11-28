@@ -58,7 +58,7 @@ const pessoa = {
   ...(perfis.length > 0 && { sameAs: perfis }),
   ...(nichosDosVideos.length > 0 && { knowsAbout: nichosDosVideos }),
 };
-const nomesDosTemas: Record<string, string> = { revista: 'Revista', noite: 'Noite', rosa: 'Rosa', terra: 'Terra', alviverde: 'Alviverde' };
+const nomesDosTemas: Record<string, string> = { revista: 'Revista', noite: 'Noite', rosa: 'Rosa', terra: 'Terra', alviverde: 'Alviverde', helena: 'Helena' };
 ---
 
 <!doctype html>
@@ -216,6 +216,16 @@ const nomesDosTemas: Record<string, string> = { revista: 'Revista', noite: 'Noit
       radial-gradient(40rem 30rem at 0% 110%, rgb(0 0 0 / 0.22), transparent 70%),
       var(--fundo);
     border-bottom: 4px solid #c9a956;
+  }
+
+  /* Helena: as cores da paleta que não são fundo, texto nem destaque. Os componentes usam
+     var(--rosa, ...) com uma cor reserva, então os outros temas continuam funcionando. */
+  html[data-tema='helena'] {
+    --rosa: #d8a7b8;
+    --salvia: #aab99b;
+    --offwhite: #f4e9df;
+    --verde: #59634e;
+    --preto: #000000;
   }
 
   /* Peças usadas em várias seções */

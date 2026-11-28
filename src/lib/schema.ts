@@ -120,6 +120,12 @@ export const esquema = z
       fotoDescricao: texto('faltou descrever a foto em poucas palavras (é lida em voz alta para pessoas cegas)'),
       nicho: texto('faltou o nicho em uma linha (ex.: "Skincare, casa e rotina")'),
       bio: texto('faltou a bio curta'),
+      // Opcionais do topo: o que vem depois do nome (ex.: "UGC Creator"), a frase grande
+      // (uma linha por item), o texto abaixo dela e os nichos do menu do cabeçalho.
+      cargo: opcional,
+      frase: z.array(z.string().trim().min(1), erro('', 'a frase precisa ser uma lista entre colchetes [ ], uma linha por item')).default([]),
+      subtitulo: opcional,
+      nichosDoMenu: z.array(z.string().trim().min(1), erro('', 'os nichos do menu precisam ser uma lista entre colchetes [ ]')).default([]),
       botao: z
         .strictObject({
           texto: z.string().trim().default('Quero um orçamento'),
