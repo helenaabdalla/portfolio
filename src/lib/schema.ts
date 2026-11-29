@@ -290,7 +290,27 @@ export const esquema = z
     }),
 
     contato: z.strictObject({
+      // Frase pequena acima do título (opcional).
+      rotulo: opcional,
+      // Use \n para quebrar a linha do título onde quiser.
       titulo: z.string().trim().default('Vamos criar juntos?'),
+      // Opcional: até 3 vídeos curtos (sem som, em loop) espalhados ao lado do texto, no computador.
+      // video: o trecho curto; capa: a imagem mostrada enquanto ele carrega. Os dois na pasta public/videos.
+      mosaico: z
+        .array(
+          z.strictObject({
+            video: z
+              .string()
+              .trim()
+              .refine((nome) => existsSync(`public/videos/${nome}`), { error: 'não achei esse vídeo do mosaico na pasta public/videos' }),
+            capa: z
+              .string()
+              .trim()
+              .refine((nome) => existsSync(`public/videos/${nome}`), { error: 'não achei essa capa do mosaico na pasta public/videos' }),
+          }),
+        )
+        .max(3, { error: 'coloque no máximo 3 vídeos no mosaico' })
+        .default([]),
       texto: opcional,
       whatsapp: whatsapp.optional(),
       email: z

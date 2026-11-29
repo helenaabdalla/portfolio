@@ -384,8 +384,18 @@ export default defineCreator({
   // ── CONTATO────────────────────────────────────────────────────────────────
   // Deixe vazio ('') o que você não quiser mostrar.
   contato: {
-    titulo: 'Vamos criar juntos?',
-    texto: 'Me conte o produto, o prazo e onde o vídeo vai rodar. Respondo em até um dia útil.',
+    // Frase pequena acima do título.
+    rotulo: 'Do briefing ao play',
+    // Use \n para quebrar a linha do título.
+    titulo: 'Vamos dar voz\nà sua marca?',
+    // Vídeos curtos (7 segundos, sem som, em loop) espalhados ao lado do texto. Só no computador.
+    // A ordem é: esquerda, meio, direita.
+    mosaico: [
+      { video: 'mosaico-mais-shopping.mp4', capa: 'experiencia-mais-shopping.jpg' },
+      { video: 'mosaico-zespri.mp4', capa: 'zespri-kiwi.jpg' },
+      { video: 'mosaico-youshine.mp4', capa: 'beleza-youshine.jpg' },
+    ],
+    texto: 'Conte o que a sua marca precisa e eu transformo em vídeo e foto com estética, estratégia e verdade.',
     whatsapp: {
       // 55 + DDD + número. Pode escrever com espaço ou traço.
       numero: '55 11 94515-2700',
