@@ -8,8 +8,9 @@ import { c } from '../lib/site';
 const f = c.fotosUgc!;
 const metade = Math.ceil(f.fotos.length / 2);
 const linhas = f.fotos.length > 6 ? [f.fotos.slice(0, metade), f.fotos.slice(metade)] : [f.fotos];
-// Cada foto leva ~4 segundos para passar: com mais fotos, a volta fica mais longa, na mesma velocidade.
-const duracao = (n: number) => Math.max(n * 4, 24);
+// Cada foto leva ~7 segundos para passar (bem devagar): com mais fotos, a volta fica mais longa,
+// na mesma velocidade.
+const duracao = (n: number) => Math.max(n * 7, 42);
 ---
 
 <section class="fotos" id="fotos-ugc" aria-labelledby="fotos-titulo">
