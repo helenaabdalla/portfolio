@@ -209,22 +209,22 @@ export default defineCreator({
     // mais de um nicho (repita o bloco trocando o nicho).
     lista: [
       // Beleza
-      { arquivo: 'beleza-pele-dove.mp4', marca: 'Dove', nicho: 'Beleza', duracao: '0:52', autoral: false },
       { arquivo: 'beleza-youshine.mp4', marca: 'YouShine', nicho: 'Beleza', duracao: '0:58', autoral: false },
-      { arquivo: 'beleza-mac-rimel.mp4', marca: 'MAC', nicho: 'Beleza', duracao: '0:54', autoral: false },
-      { arquivo: 'beleza-garnier-skincare.mp4', marca: 'Garnier', nicho: 'Beleza', duracao: '0:43', autoral: false },
-      { arquivo: 'beleza-maquiagem-sheglam.mp4', marca: 'Sheglam', nicho: 'Beleza', duracao: '0:39', autoral: false },
-      { arquivo: 'beleza-dermachen.mp4', marca: 'Dermachen', nicho: 'Beleza', duracao: '0:46', autoral: false },
+      { arquivo: 'beleza-pele-dove.mp4', marca: 'Dove', nicho: 'Beleza', duracao: '0:52', autoral: false },
       { arquivo: 'beleza-eudora.mp4', marca: 'Eudora', formato: 'Review', nicho: 'Beleza', duracao: '0:40', autoral: false },
+      { arquivo: 'beleza-mac-rimel.mp4', marca: 'MAC', nicho: 'Beleza', duracao: '0:54', autoral: false },
       { arquivo: 'beleza-eurora-cabelo-unboxing.mp4', marca: 'Eudora', formato: 'Unboxing', nicho: 'Beleza', duracao: '0:41', autoral: false },
+      { arquivo: 'beleza-maquiagem-sheglam.mp4', marca: 'Sheglam', nicho: 'Beleza', duracao: '0:39', autoral: false },
+      { arquivo: 'beleza-garnier-skincare.mp4', marca: 'Garnier', nicho: 'Beleza', duracao: '0:43', autoral: false },
+      { arquivo: 'beleza-dermachen.mp4', marca: 'Dermachen', nicho: 'Beleza', duracao: '0:46', autoral: false },
       // Moda
       { arquivo: 'moda-roupa-salvatore.mp4', marca: 'Salvatore', nicho: 'Moda', duracao: '0:29', autoral: false },
       { arquivo: 'moda-acessorios-renner.mp4', marca: 'Renner', nicho: 'Moda', duracao: '0:42', autoral: false },
-      { arquivo: 'moda-shein.mp4', marca: 'Shein', nicho: 'Moda', duracao: '0:36', autoral: false },
+      { arquivo: 'moda-shein-oculos.mp4', marca: 'Shein', formato: 'Óculos', nicho: 'Moda', duracao: '0:33', autoral: false },
       { arquivo: 'moda-shein-fitness.mp4', marca: 'Shein', formato: 'Fitness', nicho: 'Moda', duracao: '0:49', autoral: false },
       { arquivo: 'moda-shein-calcados.mp4', marca: 'Shein', formato: 'Calçados', nicho: 'Moda', duracao: '0:47', autoral: false },
+      { arquivo: 'moda-shein.mp4', marca: 'Shein', nicho: 'Moda', duracao: '0:36', autoral: false },
       { arquivo: 'moda-shein-dia-dos-namorados.mp4', marca: 'Shein', formato: 'Dia dos Namorados', nicho: 'Moda', duracao: '0:59', autoral: false },
-      { arquivo: 'moda-shein-oculos.mp4', marca: 'Shein', formato: 'Óculos', nicho: 'Moda', duracao: '0:33', autoral: false },
       // Tecnologia
       { arquivo: 'tecnologia-forest.mp4', marca: 'Forest', nicho: 'Tecnologia', duracao: '0:40', autoral: false },
       { arquivo: 'tecnologia-sem-parar.mp4', marca: 'Sem Parar', nicho: 'Tecnologia', duracao: '0:30', autoral: false },
@@ -234,8 +234,8 @@ export default defineCreator({
       // Pet
       { arquivo: 'pet-circulo-pet.mp4', marca: 'Círculo Pet', nicho: 'Pet', duracao: '0:45', autoral: false },
       { arquivo: 'pet-pov-ifood.mp4', marca: 'iFood', nicho: 'Pet', duracao: '0:37', autoral: false },
-      { arquivo: 'pet-racao-premier-pet.mp4', marca: 'Premier Pet', nicho: 'Pet', duracao: '0:31', autoral: false },
       { arquivo: 'pet-solidarizando.mp4', marca: 'Solidarizando', nicho: 'Pet', duracao: '0:53', autoral: false },
+      { arquivo: 'pet-racao-premier-pet.mp4', marca: 'Premier Pet', nicho: 'Pet', duracao: '0:31', autoral: false },
       // Experiência
       { arquivo: 'experiencia-mais-shopping.mp4', marca: 'Mais Shopping', nicho: 'Experiência', duracao: '1:09', autoral: false },
       { arquivo: 'experiencia-party-games.mp4', marca: 'Party Games', nicho: 'Experiência', duracao: '0:58', autoral: false },
