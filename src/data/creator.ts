@@ -200,9 +200,14 @@ export default defineCreator({
       // Beleza
       { arquivo: 'beleza-pele-dove.mp4', marca: 'Dove', nicho: 'Beleza', duracao: '0:52', autoral: false },
       { arquivo: 'beleza-youshine.mp4', marca: 'YouShine', nicho: 'Beleza', duracao: '0:58', autoral: false },
+      { arquivo: 'beleza-mac-rimel.mp4', marca: 'MAC', nicho: 'Beleza', duracao: '0:54', autoral: false },
+      { arquivo: 'beleza-garnier-skincare.mp4', marca: 'Garnier', nicho: 'Beleza', duracao: '0:43', autoral: false },
+      { arquivo: 'beleza-maquiagem-sheglam.mp4', marca: 'Sheglam', nicho: 'Beleza', duracao: '0:39', autoral: false },
+      { arquivo: 'beleza-dermachen.mp4', marca: 'Dermachen', nicho: 'Beleza', duracao: '0:46', autoral: false },
       // Moda
       { arquivo: 'moda-acessorios-renner.mp4', marca: 'Renner', nicho: 'Moda', duracao: '0:42', autoral: false },
       { arquivo: 'moda-roupa-salvatore.mp4', marca: 'Salvatore', nicho: 'Moda', duracao: '0:29', autoral: false },
+      { arquivo: 'moda-shein.mp4', marca: 'Shein', nicho: 'Moda', duracao: '0:36', autoral: false },
       // Tecnologia
       { arquivo: 'moda-acessorios-renner.mp4', marca: 'Renner', nicho: 'Tecnologia', duracao: '0:42', autoral: false },
       { arquivo: 'pet-circulo-pet.mp4', marca: 'Círculo Pet', nicho: 'Tecnologia', duracao: '0:45', autoral: false },
@@ -215,6 +220,8 @@ export default defineCreator({
       { arquivo: 'pet-solidarizando.mp4', marca: 'Solidarizando', nicho: 'Pet', duracao: '0:53', autoral: false },
       // Experiência
       { arquivo: 'experiencia-mais-shopping.mp4', marca: 'Mais Shopping', nicho: 'Experiência', duracao: '1:09', autoral: false },
+      { arquivo: 'experiencia-party-games.mp4', marca: 'Party Games', nicho: 'Experiência', duracao: '0:58', autoral: false },
+      { arquivo: 'experiencia-party-games-segue-o-fluxo.mp4', marca: 'Party Games', formato: 'Segue o fluxo', nicho: 'Experiência', duracao: '0:49', autoral: false },
       // Gastronomia (mesmo vídeo do case Zespri)
       { arquivo: 'zespri-kiwi.mp4', marca: 'Zespri', nicho: 'Gastronomia', duracao: '0:56', autoral: false },
     ],
