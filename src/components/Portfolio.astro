@@ -39,13 +39,14 @@ const secoes = [
     link: 'Resultados',
     mostrar: tem(c.resultados, c.resultados?.numeros ?? [], c.resultados?.prints ?? [], c.resultados?.depoimentos ?? []),
   },
+  // Investimento vem antes de "Como eu trabalho".
+  { Componente: Valores, id: 'valores', link: 'Valores', mostrar: tem(c.valores, c.valores?.pacotes ?? [], c.valores?.avulsos ?? []) },
   {
     Componente: ComoTrabalho,
     id: 'como-trabalho',
     link: 'Como trabalho',
     mostrar: tem(t, t?.incluso ?? [], t?.prazo ? [t.prazo] : [], t?.direitosDeUso ? [t.direitosDeUso] : []),
   },
-  { Componente: Valores, id: 'valores', link: 'Valores', mostrar: tem(c.valores, c.valores?.pacotes ?? [], c.valores?.avulsos ?? []) },
   { Componente: Contato, id: 'contato', link: 'Contato', mostrar: true },
 ].filter((s) => s.mostrar);
 

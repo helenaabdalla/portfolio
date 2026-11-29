@@ -410,17 +410,40 @@ export default defineCreator({
   // Pacotes com preço: a marca decide mais rápido quando já sabe quanto custa.
   // Cada pacote tem um botão que abre o WhatsApp já falando daquele pacote.
   valores: {
-    mostrar: false,
-    titulo: 'Pacotes e valores',
-    // Opcional: uma frase antes dos pacotes.
-    texto: '',
+    mostrar: true,
+    // Frase pequena acima do título.
+    rotulo: 'Escolha o seu formato',
+    // Use \n para quebrar a linha do título.
+    titulo: 'Pacotes &\ninvestimento.',
+    // Frase ao lado do título.
+    texto: 'Transparência desde o primeiro contato. Não achou o formato ideal? A gente cria junto.',
     // nome: o que a marca recebe. detalhe: um complemento curto (opcional).
     // preco: se ficar vazio, aparece "Sob consulta".
-    // etiqueta (opcional): destaca o pacote, ex.: 'Mais pedido'.
-    // Ex.: { nome: '1 vídeo', detalhe: '+ 2 fotos', preco: 'R$ 000', descricao: 'Uma frase sobre o pacote.' },
-    pacotes: [],
-    // Opcional: itens vendidos separados. Ex.: { nome: 'Foto de produto', preco: 'R$ 00' },
-    avulsos: [],
+    // Cada pacote aparece como "Pacote 01", "Pacote 02"... na ordem desta lista.
+    pacotes: [
+      { nome: '1 vídeo', detalhe: '+ 2 fotos', preco: 'R$ 350,00' },
+      { nome: '2 vídeos', detalhe: '+ 3 fotos', preco: 'R$ 650,00' },
+      { nome: '3 vídeos', detalhe: '+ 5 fotos', preco: 'R$ 950,00' },
+    ],
+    // Mensagem que abre no WhatsApp quando a marca clica no botão do pacote.
+    mensagemPacote: 'Oi! Vim do seu portfólio e quero conversar mais sobre o {pacote}.',
+    // Itens vendidos separados.
+    tituloAvulsos: 'Outros formatos',
+    avulsos: [
+      { nome: '1 foto', preco: 'R$ 60,00' },
+      { nome: '1 vídeo', preco: 'R$ 300,00' },
+    ],
+    // Publicações nos seus perfis.
+    perfil: {
+      titulo: 'No meu perfil',
+      itens: [
+        { nome: '1 story (até 2 telas) · @helenaabdalla.ugc', preco: 'R$ 150,00' },
+        { nome: '1 story (até 2 telas) · @lenaabdalla', preco: 'R$ 400,00' },
+        { nome: 'Carrossel com fotos e mini vídeos · @helenaabdalla.ugc', preco: 'R$ 400,00' },
+        { nome: 'Collab · @helenaabdalla.ugc', preco: '+ R$ 100,00 no pacote' },
+        { nome: 'Collab · @lenaabdalla', preco: '+ R$ 600,00 no pacote' },
+      ],
+    },
     // Texto do botão de cada pacote.
     botao: 'Quero este pacote',
     // Opcional: uma observação no fim da seção.

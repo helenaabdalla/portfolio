@@ -1,46 +1,65 @@
 ---
-// Valores: pacotes com preço (cada um com botão para o WhatsApp) e itens avulsos.
-import Cabecalho from './Cabecalho.astro';
+// Investimento: título com frase ao lado, cartões dos pacotes (cada um com botão para o
+// WhatsApp já falando daquele pacote) e, embaixo, duas listas de preços: itens avulsos e
+// publicações no perfil. O conteúdo vem de src/data/creator.ts (campo `valores`).
 import { c, linkDeContato, linkPrincipal } from '../lib/site';
 
 const v = c.valores!;
-const linkDoPacote = (nome: string) =>
-  c.contato.whatsapp ? linkDeContato('whatsapp', `Oi! Vi seu portfólio e quero o pacote "${nome}".`) : linkPrincipal;
+const numero = (i: number) => String(i + 1).padStart(2, '0');
+const linkDoPacote = (i: number) =>
+  c.contato.whatsapp ? linkDeContato('whatsapp', v.mensagemPacote.replaceAll('{pacote}', `Pacote ${numero(i)}`)) : linkPrincipal;
+const listas = [
+  v.avulsos.length > 0 && { titulo: v.tituloAvulsos, itens: v.avulsos },
+  v.perfil && v.perfil.itens.length > 0 && v.perfil,
+].filter((l) => !!l);
 ---
 
-<section class="secao recuo" id="valores" aria-labelledby="valores-titulo">
-  <Cabecalho rotulo="Investimento" titulo={v.titulo} id="valores-titulo" />
-  {v.texto && <p class="texto">{v.texto}</p>}
+<section class="secao recuo investimento" id="valores" aria-labelledby="valores-titulo">
+  <div class="cabeca">
+    <div>
+      {v.rotulo && <p class="kicker">{v.rotulo}</p>}
+      <h2 id="valores-titulo">
+        {v.titulo.split('\n').map((linha) => <span>{linha}</span>)}
+      </h2>
+    </div>
+    {v.texto && <p class="lateral">{v.texto}</p>}
+  </div>
+
   {
     v.pacotes.length > 0 && (
       <ul class="pacotes">
-        {v.pacotes.map((p) => (
-          <li class:list={['pacote', { destacado: !!p.etiqueta }]}>
-            {p.etiqueta && <span class="etiqueta">{p.etiqueta}</span>}
+        {v.pacotes.map((p, i) => (
+          <li class="pacote">
+            <p class="numero">Pacote {numero(i)}</p>
             <h3>{p.nome}</h3>
             {p.detalhe && <p class="detalhe">{p.detalhe}</p>}
-            <p class="preco">{p.preco || 'Sob consulta'}</p>
             {p.descricao && <p class="descricao">{p.descricao}</p>}
-            <a class="botao" href={linkDoPacote(p.nome)} target="_blank" rel="noopener">
-              {v.botao} <span aria-hidden="true">→</span>
+            <p class="preco">{p.preco || 'Sob consulta'}</p>
+            <a class="botao-pacote" href={linkDoPacote(i)} target="_blank" rel="noopener">
+              {v.botao} <span aria-hidden="true">↗</span>
             </a>
           </li>
         ))}
       </ul>
     )
   }
+
   {
-    v.avulsos.length > 0 && (
-      <div class="avulsos">
-        <h3>Outros formatos</h3>
-        <dl>
-          {v.avulsos.map((a) => (
-            <div>
-              <dt>{a.nome}</dt>
-              <dd>{a.preco}</dd>
-            </div>
-          ))}
-        </dl>
+    listas.length > 0 && (
+      <div class="listas">
+        {listas.map((lista) => (
+          <div class="lista">
+            <h3>{lista.titulo}</h3>
+            <dl>
+              {lista.itens.map((item) => (
+                <div>
+                  <dt>{item.nome}</dt>
+                  <dd>{item.preco}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        ))}
       </div>
     )
   }
@@ -48,103 +67,146 @@ const linkDoPacote = (nome: string) =>
 </section>
 
 <style>
-  .texto {
-    max-width: 34rem;
-    margin: -0.75rem 0 2rem;
+  .cabeca {
+    display: grid;
+    gap: 1.25rem;
+    margin-bottom: clamp(1.75rem, 4vw, 2.5rem);
+  }
+  .kicker {
+    margin-bottom: 0.9rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+  }
+  h2 {
+    font-size: clamp(2.2rem, 6vw, 3.75rem);
+    line-height: 1.02;
+  }
+  h2 span {
+    display: block;
+  }
+  .lateral {
+    max-width: 22rem;
+    font-size: 0.95rem;
+    line-height: 1.7;
     color: var(--suave);
   }
-  @media (max-width: 759px) {
-    .texto {
-      margin-inline: auto;
-      text-align: center;
+  @media (min-width: 860px) {
+    .cabeca {
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      column-gap: 3rem;
     }
   }
+
+  /* Cartões dos pacotes, lado a lado, com uma borda fina dividindo. */
   .pacotes {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-    gap: 1rem;
+    border: 1px solid var(--linha);
+    background: var(--offwhite, var(--superficie));
   }
   .pacote {
-    position: relative;
     display: flex;
     flex-direction: column;
-    gap: 0.4rem;
-    padding: 1.75rem 1.5rem 1.5rem;
-    border: 1px solid var(--linha);
-    border-radius: max(var(--raio), 12px);
+    padding: clamp(1.25rem, 2.5vw, 1.75rem);
   }
-  .destacado {
-    border-color: var(--texto);
-    background: var(--texto);
-    color: var(--fundo);
+  .pacote + .pacote {
+    border-top: 1px solid var(--linha);
   }
-  .etiqueta {
-    position: absolute;
-    top: -0.75rem;
-    left: 1.5rem;
-    padding: 0.3em 0.8em;
-    border: 1px solid var(--texto);
-    border-radius: 999px;
-    background: var(--fundo);
-    color: var(--texto);
-    font-size: 0.75rem;
+  @media (min-width: 760px) {
+    .pacotes {
+      grid-template-columns: repeat(var(--colunas, 3), minmax(0, 1fr));
+    }
+    .pacote + .pacote {
+      border-top: 0;
+      border-left: 1px solid var(--linha);
+    }
+  }
+  .numero {
+    font-size: 0.68rem;
     font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--suave);
   }
-  h3 {
-    font-size: calc(1.5rem * var(--escala));
+  .pacote h3 {
+    margin-top: 1rem;
+    font-family: var(--f-titulo);
+    font-size: clamp(1.4rem, 2.5vw, 1.75rem);
+    letter-spacing: -0.01em;
+    text-transform: none;
   }
   .detalhe {
-    font-size: 0.95rem;
-  }
-  .preco {
-    margin-top: 0.9rem;
-    font-family: var(--f-titulo);
-    font-weight: var(--peso-titulo);
-    font-size: calc(clamp(1.8rem, 4vw, 2.3rem) * var(--escala));
-    letter-spacing: var(--espaco-titulo);
-    line-height: 1.1;
+    margin-top: 0.35rem;
+    font-size: 0.9rem;
+    color: var(--suave);
   }
   .descricao {
-    font-size: 0.92rem;
+    margin-top: 0.75rem;
+    font-size: 0.9rem;
   }
-  /* O botão fica sempre no pé do cartão, alinhado entre os pacotes. */
-  .pacote .botao {
+  .preco {
     margin-top: auto;
-    width: 100%;
+    padding-top: clamp(1.5rem, 3vw, 2.25rem);
+    font-family: var(--f-titulo);
+    font-size: clamp(1.6rem, 3vw, 2rem);
+    font-weight: 700;
+    letter-spacing: -0.01em;
   }
-  .pacote > :nth-last-child(2) {
-    margin-bottom: 1.25rem;
-  }
-  .destacado .botao {
-    background: var(--fundo);
-    color: var(--texto);
-  }
-  .destacado :focus-visible {
-    outline-color: var(--fundo);
-  }
-  .avulsos {
-    max-width: 34rem;
-    margin-top: clamp(2.5rem, 6vw, 3.5rem);
-  }
-  .avulsos h3 {
-    margin-bottom: 0.75rem;
-    font-size: calc(1.35rem * var(--escala));
-  }
-  .avulsos div {
+  .botao-pacote {
     display: flex;
+    align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    padding-block: 0.7rem;
-    border-bottom: 1px solid var(--linha);
-  }
-  .avulsos dd {
+    min-height: 3rem;
+    margin-top: 1.1rem;
+    padding: 0.75em 1.1em;
+    background: var(--preto, var(--texto));
+    color: var(--fundo);
+    font-size: 0.85rem;
     font-weight: 600;
-    white-space: nowrap;
+    text-decoration: none;
+    transition: background-color 0.15s ease;
+  }
+  .botao-pacote:hover {
+    background: var(--verde, var(--destaque));
+  }
+
+  /* As duas listas de preços embaixo, lado a lado no computador. */
+  .listas {
+    display: grid;
+    gap: 2.5rem;
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  }
+  @media (min-width: 860px) {
+    .listas {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: clamp(2.5rem, 6vw, 5rem);
+    }
+  }
+  .lista h3 {
+    margin-bottom: 0.75rem;
+    font-family: var(--f-titulo);
+    font-size: 1.3rem;
+    letter-spacing: -0.01em;
+    text-transform: none;
+  }
+  dl div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.8rem;
+    border-bottom: 1px solid var(--linha);
+    font-size: 0.92rem;
+  }
+  dd {
+    margin: 0;
+    flex-shrink: 0;
+    text-align: right;
   }
   .observacao {
-    max-width: 34rem;
-    margin-top: 1.5rem;
+    margin-top: 1.25rem;
+    font-size: 0.85rem;
     color: var(--suave);
-    font-size: 0.92rem;
   }
 </style>

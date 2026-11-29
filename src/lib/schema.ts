@@ -278,7 +278,20 @@ export const esquema = z
     }),
 
     valores: secao('Pacotes e valores', {
+      // Frase pequena acima do título (opcional).
+      rotulo: opcional,
       texto: opcional,
+      // Mensagem do WhatsApp de cada pacote. {pacote} vira "Pacote 01", "Pacote 02"...
+      mensagemPacote: z.string().trim().default('Oi! Vim do seu portfólio e quero conversar mais sobre o {pacote}.'),
+      // Título da lista de itens avulsos (abaixo dos pacotes).
+      tituloAvulsos: z.string().trim().default('Outros formatos'),
+      // Opcional: segunda lista ao lado dos avulsos (ex.: publicações no seu perfil).
+      perfil: z
+        .strictObject({
+          titulo: texto('faltou o título da lista do perfil'),
+          itens: z.array(z.strictObject({ nome: texto('faltou o nome do item do perfil'), preco: texto('faltou o preço do item do perfil') })).default([]),
+        })
+        .optional(),
       pacotes: z
         .array(
           z.strictObject({
