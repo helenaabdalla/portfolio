@@ -56,6 +56,17 @@ export default defineCreator({
   // Ex.: cores: { destaque: '#8A2BE2' },
   cores: {},
 
+  // ── FAIXA DE AVISO ─────────────────────────────────────────────────────────
+  // Faixa no alto do site, acima do cabeçalho. Para esconder depois do Natal: mostrar: false.
+  aviso: {
+    mostrar: true,
+    texto: 'Agenda aberta para o Natal',
+    botao: 'Reservar minha data',
+    mensagem: 'Oi! Vim do seu portfólio e quero reservar uma data para uma campanha de Natal.',
+    // 'natal' coloca azevinho, bolas e estrela; 'nenhum' deixa a faixa lisa.
+    enfeite: 'natal',
+  },
+
   // ── TOPO ───────────────────────────────────────────────────────────────────
   topo: {
     nome: 'Helena Abdalla',

@@ -151,6 +151,19 @@ export const esquema = z
         .optional(),
     }),
 
+    // Faixa de aviso no alto do site, acima do cabeçalho (ex.: agenda de Natal).
+    aviso: z
+      .strictObject({
+        mostrar: sim(true),
+        texto: texto('faltou o texto da faixa de aviso'),
+        botao: z.string().trim().default('Reservar minha data'),
+        // Mensagem que já aparece escrita no WhatsApp quando a marca toca no botão.
+        mensagem: opcional,
+        // Enfeites da faixa: 'natal' (azevinho, bolas e estrela) ou 'nenhum'.
+        enfeite: z.enum(['natal', 'nenhum'], { error: 'o enfeite da faixa precisa ser "natal" ou "nenhum"' }).default('nenhum'),
+      })
+      .optional(),
+
     fotosUgc: secao('Fotos UGC', {
       subtitulo: opcional,
       // Fotos da pasta src/imagens. Metade vai na linha de cima, metade na de baixo.
@@ -370,7 +383,7 @@ export type Conteudo = z.output<typeof esquema>;
 const SECOES: Record<string, string> = {
   modoExemplo: 'Modo exemplo', endereco: 'Endereço do site', modoDosVideos: 'Modo dos vídeos', urlDosVideos: 'URL dos vídeos',
   tema: 'Tema', cores: 'Cores',
-  topo: 'Topo', sobreMim: 'Sobre mim', fotosUgc: 'Fotos UGC', cases: 'Cases', videos: 'Vídeos', campanha: 'Campanha', diferenciais: 'Diferenciais', marcas: 'Marcas',
+  topo: 'Topo', aviso: 'Faixa de aviso', sobreMim: 'Sobre mim', fotosUgc: 'Fotos UGC', cases: 'Cases', videos: 'Vídeos', campanha: 'Campanha', diferenciais: 'Diferenciais', marcas: 'Marcas',
   resultados: 'Resultados', comoTrabalho: 'Como trabalho', valores: 'Valores', contato: 'Contato', seo: 'SEO',
 };
 const ITENS: Record<string, string> = {

@@ -13,6 +13,7 @@ import Contato from './Contato.astro';
 import SobreMim from './SobreMim.astro';
 import Cases from './Cases.astro';
 import FotosUgc from './FotosUgc.astro';
+import Aviso from './Aviso.astro';
 import { c, videosDaGrade, chaveDoNicho, videoSobreMim, casesDoSite, type Visual } from '../lib/site';
 
 interface Props {
@@ -64,6 +65,7 @@ const linkDoNicho = (nicho: string) => (nichosComVideo.has(chaveDoNicho(nicho)) 
 ---
 
 <Base visual={visual} indexar={indexar}>
+  {c.aviso?.mostrar && <Aviso />}
   {
     c.campanha?.mostrar && (
       <a class="faixa-campanha" href="#campanha">
