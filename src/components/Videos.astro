@@ -29,7 +29,7 @@ const descricao = (v: Video) => `${v.formato ? `${v.formato} para ` : 'Vídeo pa
       <div class="secao recuo nicho" id={`nicho-${g.chave}`} aria-labelledby={`titulo-${g.chave}`}>
         <div class="cabeca-nicho">
           <h2 id={`titulo-${g.chave}`}>{nomeDoMenu(g)}</h2>
-          {g.videos.length > 4 && (
+          {(
             <div class="setas">
               <button class="seta" type="button" data-direcao="-1" aria-controls={`fila-${g.chave}`} aria-label={`Vídeos anteriores de ${nomeDoMenu(g)}`} disabled>
                 <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
@@ -44,7 +44,7 @@ const descricao = (v: Video) => `${v.formato ? `${v.formato} para ` : 'Vídeo pa
             </div>
           )}
         </div>
-        <ul class:list={['grade', { rolavel: g.videos.length > 4 }]} id={`fila-${g.chave}`}>
+        <ul class:list={['grade', 'rolavel']} id={`fila-${g.chave}`}>
           {g.videos.map((v) => (
             <li>
               <figure class="peca">
@@ -99,7 +99,7 @@ const descricao = (v: Video) => `${v.formato ? `${v.formato} para ` : 'Vídeo pa
     });
   });
 
-  // Setas dos nichos com mais de 4 vídeos: andam uma "tela" (4 vídeos no computador, 2 no celular)
+  // Setas de todos os nichos: andam uma "tela" (4 vídeos no computador, 2 no celular)
   // para o lado. Cada seta fica apagada quando não há mais vídeos naquela direção.
   document.querySelectorAll<HTMLElement>('.nicho').forEach((nicho) => {
     const fila = nicho.querySelector<HTMLElement>('.grade.rolavel');
@@ -162,7 +162,7 @@ const descricao = (v: Video) => `${v.formato ? `${v.formato} para ` : 'Vídeo pa
     outline: 3px solid var(--texto);
     outline-offset: 2px;
   }
-  /* Nicho com mais de 4 vídeos: uma linha só, que anda para o lado (com as setas ou com o dedo). */
+  /* Todos os nichos: uma linha só, que anda para o lado (com as setas ou com o dedo). */
   .grade.rolavel {
     --por-tela: 2;
     --vao: clamp(0.75rem, 2vw, 1.25rem);
