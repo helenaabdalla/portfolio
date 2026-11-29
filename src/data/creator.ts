@@ -205,14 +205,14 @@ export default defineCreator({
       { arquivo: 'beleza-maquiagem-sheglam.mp4', marca: 'Sheglam', nicho: 'Beleza', duracao: '0:39', autoral: false },
       { arquivo: 'beleza-dermachen.mp4', marca: 'Dermachen', nicho: 'Beleza', duracao: '0:46', autoral: false },
       // Moda
-      { arquivo: 'moda-acessorios-renner.mp4', marca: 'Renner', nicho: 'Moda', duracao: '0:42', autoral: false },
       { arquivo: 'moda-roupa-salvatore.mp4', marca: 'Salvatore', nicho: 'Moda', duracao: '0:29', autoral: false },
+      { arquivo: 'moda-acessorios-renner.mp4', marca: 'Renner', nicho: 'Moda', duracao: '0:42', autoral: false },
       { arquivo: 'moda-shein.mp4', marca: 'Shein', nicho: 'Moda', duracao: '0:36', autoral: false },
       // Tecnologia
-      { arquivo: 'moda-acessorios-renner.mp4', marca: 'Renner', nicho: 'Tecnologia', duracao: '0:42', autoral: false },
-      { arquivo: 'pet-circulo-pet.mp4', marca: 'Círculo Pet', nicho: 'Tecnologia', duracao: '0:45', autoral: false },
       { arquivo: 'tecnologia-forest.mp4', marca: 'Forest', nicho: 'Tecnologia', duracao: '0:40', autoral: false },
       { arquivo: 'tecnologia-sem-parar.mp4', marca: 'Sem Parar', nicho: 'Tecnologia', duracao: '0:30', autoral: false },
+      { arquivo: 'pet-circulo-pet.mp4', marca: 'Círculo Pet', nicho: 'Tecnologia', duracao: '0:45', autoral: false },
+      { arquivo: 'moda-acessorios-renner.mp4', marca: 'Renner', nicho: 'Tecnologia', duracao: '0:42', autoral: false },
       // Pet
       { arquivo: 'pet-circulo-pet.mp4', marca: 'Círculo Pet', nicho: 'Pet', duracao: '0:45', autoral: false },
       { arquivo: 'pet-pov-ifood.mp4', marca: 'iFood', nicho: 'Pet', duracao: '0:37', autoral: false },
@@ -224,6 +224,41 @@ export default defineCreator({
       { arquivo: 'experiencia-party-games-segue-o-fluxo.mp4', marca: 'Party Games', formato: 'Segue o fluxo', nicho: 'Experiência', duracao: '0:49', autoral: false },
       // Gastronomia (mesmo vídeo do case Zespri)
       { arquivo: 'zespri-kiwi.mp4', marca: 'Zespri', nicho: 'Gastronomia', duracao: '0:56', autoral: false },
+    ],
+  },
+
+  // ── FOTOS UGC ──────────────────────────────────────────────────────────────
+  // Depois dos vídeos, numa faixa rosa clarinho: duas linhas de fotos andando em carrossel.
+  // Metade das fotos vai na linha de cima e metade na de baixo (as linhas andam em sentidos opostos).
+  fotosUgc: {
+    mostrar: true,
+    titulo: 'Fotos UGC',
+    subtitulo: 'Fotos com estética, prontas para o seu feed, site e anúncio.',
+    fotos: [
+      { imagem: 'Foto - 21.jpeg', descricao: 'Helena com um hidratante e um sérum Dove' },
+      { imagem: 'Foto - 11.jpeg', descricao: 'Helena de top rosa segurando um batom' },
+      { imagem: 'Foto - 16.jpeg', descricao: 'Frasco de Elseve na mão, ao ar livre' },
+      { imagem: 'Foto - 12.jpeg', descricao: 'Mão com anéis azuis' },
+      { imagem: 'Foto - 9.jpeg', descricao: 'Helena com um lápis de maquiagem' },
+      { imagem: 'Foto - 15.jpeg', descricao: 'Bolsa marrom no ombro' },
+      { imagem: 'Foto - 22.jpg', descricao: 'Helena segurando a caixa vermelha de um produto' },
+      { imagem: 'Foto - 2.PNG', descricao: 'Helena mostrando anéis nas mãos' },
+      { imagem: 'Foto - 3.jpeg', descricao: 'Helena segurando um pote de creme no banheiro' },
+      { imagem: 'Foto -5.jpeg', descricao: 'Helena segurando um frasco de óleo capilar' },
+      { imagem: 'Foto - 7.jpeg', descricao: 'Frasco de óleo de rosa mosqueta Dermachen' },
+      { imagem: 'Foto - 17.jpeg', descricao: 'Bolsa creme franzida na mão' },
+      { imagem: 'Foto - 13.jpeg', descricao: 'Helena de conjunto estampado ao lado de um carro antigo' },
+      { imagem: 'Foto - 6.jpeg', descricao: 'Helena com um pincel de maquiagem' },
+      { imagem: 'Foto - 1.PNG', descricao: 'Helena de blusa vinho mostrando colares' },
+      { imagem: 'Foto - 23.jpg', descricao: 'Helena mostrando a caixa vermelha de um produto' },
+      { imagem: 'Foto - 19.jpeg', descricao: 'Helena em um café com a bolsa creme' },
+      { imagem: 'Foto - 18.jpeg', descricao: 'Bolsa creme franzida em um café' },
+      { imagem: 'Foto - 10.jpeg', descricao: 'Helena de óculos escuros com um café gelado' },
+      { imagem: 'Foto - 20.jpeg', descricao: 'Helena de botas rosa com a bolsa' },
+      { imagem: 'Foto - 24.jpg', descricao: 'Helena segurando um pote de creme e a caixa vermelha dele' },
+      { imagem: 'Foto - 8.jpeg', descricao: 'Helena segurando um sérum Dermachen' },
+      { imagem: 'Foto - 14.jpeg', descricao: "Helena segurando frascos de L'Oréal Elseve" },
+      { imagem: 'Foto - 4.jpeg', descricao: 'Helena mostrando um pote de creme azul' },
     ],
   },
 

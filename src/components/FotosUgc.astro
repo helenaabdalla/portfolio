@@ -1,0 +1,128 @@
+---
+// Fotos UGC: faixa rosa clarinho com título, subtítulo e duas linhas de fotos andando em
+// carrossel, em loop (a de cima para a esquerda, a de baixo para a direita). Cerca de 6 fotos
+// por linha aparecem no computador. O conteúdo vem de src/data/creator.ts (campo `fotosUgc`).
+import { Image } from 'astro:assets';
+import { c } from '../lib/site';
+
+const f = c.fotosUgc!;
+const metade = Math.ceil(f.fotos.length / 2);
+const linhas = f.fotos.length > 6 ? [f.fotos.slice(0, metade), f.fotos.slice(metade)] : [f.fotos];
+// Cada foto leva ~4 segundos para passar: com mais fotos, a volta fica mais longa, na mesma velocidade.
+const duracao = (n: number) => Math.max(n * 4, 24);
+---
+
+<section class="fotos" id="fotos-ugc" aria-labelledby="fotos-titulo">
+  <div class="recuo cabeca">
+    <h2 id="fotos-titulo">{f.titulo}</h2>
+    {f.subtitulo && <p class="subtitulo">{f.subtitulo}</p>}
+  </div>
+
+  <div class="linhas">
+    {
+      linhas.map((linha, i) => (
+        <div class:list={['carrossel', { inversa: i === 1 }]} style={`--duracao:${duracao(linha.length)}s`}>
+          <div class="trilho">
+            {[0, 1].map((copia) => (
+              <ul class="fila" aria-hidden={copia === 1 ? 'true' : undefined}>
+                {linha.map((foto) => (
+                  <li>
+                    <Image
+                      src={foto.imagem}
+                      alt={copia === 0 ? foto.descricao : ''}
+                      widths={[240, 400, 560]}
+                      sizes="(min-width: 860px) 15vw, 40vw"
+                      format="webp"
+                      loading="lazy"
+                    />
+                  </li>
+                ))}
+              </ul>
+            ))}
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  /* Faixa rosa clarinho de ponta a ponta (nos outros temas, a cor dos cartões). */
+  .fotos {
+    margin-top: clamp(2.75rem, 7vw, 5rem);
+    padding-block: clamp(3rem, 7vw, 4.5rem);
+    background: var(--rosa-claro, var(--superficie));
+  }
+  .cabeca {
+    margin-bottom: clamp(1.75rem, 4vw, 2.5rem);
+  }
+  h2 {
+    font-size: clamp(2rem, 5vw, 3.25rem);
+    line-height: 1.02;
+  }
+  .subtitulo {
+    margin-top: 0.75rem;
+    font-size: 1.05rem;
+  }
+  .linhas {
+    display: grid;
+    gap: clamp(0.75rem, 1.5vw, 1rem);
+  }
+
+  /* Carrossel igual ao das marcas: duas cópias da fila lado a lado; a faixa anda metade do
+     caminho e recomeça, então a volta parece contínua. As pontas somem num degradê. */
+  .carrossel {
+    --vao: clamp(0.75rem, 1.5vw, 1rem);
+    /* ~6 fotos por linha no computador; ~2,5 no celular. */
+    --largura: clamp(8.5rem, calc((min(100vw, 90rem) - 5 * var(--vao)) / 6), 15rem);
+    overflow: hidden;
+    mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+  }
+  .trilho {
+    display: flex;
+    width: max-content;
+    animation: andar var(--duracao) linear infinite;
+  }
+  .inversa .trilho {
+    animation-direction: reverse;
+  }
+  .carrossel:hover .trilho {
+    animation-play-state: paused;
+  }
+  @keyframes andar {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  .fila {
+    display: flex;
+    gap: var(--vao);
+    padding-right: var(--vao);
+  }
+  .fila li {
+    flex-shrink: 0;
+    width: var(--largura);
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: 8px;
+    background: var(--offwhite, var(--superficie));
+  }
+  .fila :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  /* Quem pediu menos movimento: sem animação, cada linha rola com o dedo. */
+  @media (prefers-reduced-motion: reduce) {
+    .carrossel {
+      overflow-x: auto;
+      mask-image: none;
+    }
+    .trilho {
+      animation: none;
+    }
+    .fila[aria-hidden] {
+      display: none;
+    }
+  }
+</style>

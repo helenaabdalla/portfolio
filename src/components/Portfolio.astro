@@ -12,6 +12,7 @@ import Valores from './Valores.astro';
 import Contato from './Contato.astro';
 import SobreMim from './SobreMim.astro';
 import Cases from './Cases.astro';
+import FotosUgc from './FotosUgc.astro';
 import { c, videosDaGrade, chaveDoNicho, videoSobreMim, casesDoSite, type Visual } from '../lib/site';
 
 interface Props {
@@ -30,6 +31,7 @@ const t = c.comoTrabalho;
 const secoes = [
   { Componente: Marcas, id: 'marcas', mostrar: tem(c.marcas, c.marcas?.lista ?? []) },
   { Componente: Videos, id: 'videos', link: 'Vídeos', mostrar: tem(c.videos, videosDaGrade) },
+  { Componente: FotosUgc, id: 'fotos-ugc', mostrar: tem(c.fotosUgc, c.fotosUgc?.fotos ?? []) },
   { Componente: Diferenciais, id: 'diferenciais', mostrar: tem(c.diferenciais, c.diferenciais?.lista ?? []) },
   {
     Componente: Resultados,

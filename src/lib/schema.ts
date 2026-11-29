@@ -151,6 +151,14 @@ export const esquema = z
         .optional(),
     }),
 
+    fotosUgc: secao('Fotos UGC', {
+      subtitulo: opcional,
+      // Fotos da pasta src/imagens. Metade vai na linha de cima, metade na de baixo.
+      fotos: z
+        .array(z.strictObject({ imagem: imagem('da foto'), descricao: texto('faltou descrever a foto em poucas palavras (é lido em voz alta para pessoas cegas)') }))
+        .default([]),
+    }),
+
     cases: secao('Cases', {
       lista: z
         .array(
@@ -349,11 +357,11 @@ export type Conteudo = z.output<typeof esquema>;
 const SECOES: Record<string, string> = {
   modoExemplo: 'Modo exemplo', endereco: 'Endereço do site', modoDosVideos: 'Modo dos vídeos', urlDosVideos: 'URL dos vídeos',
   tema: 'Tema', cores: 'Cores',
-  topo: 'Topo', sobreMim: 'Sobre mim', cases: 'Cases', videos: 'Vídeos', campanha: 'Campanha', diferenciais: 'Diferenciais', marcas: 'Marcas',
+  topo: 'Topo', sobreMim: 'Sobre mim', fotosUgc: 'Fotos UGC', cases: 'Cases', videos: 'Vídeos', campanha: 'Campanha', diferenciais: 'Diferenciais', marcas: 'Marcas',
   resultados: 'Resultados', comoTrabalho: 'Como trabalho', valores: 'Valores', contato: 'Contato', seo: 'SEO',
 };
 const ITENS: Record<string, string> = {
-  'videos.lista': 'vídeo', 'sobreMim.paragrafos': 'parágrafo', 'cases.lista': 'case', 'diferenciais.lista': 'diferencial', 'marcas.lista': 'marca', 'marcas.avaliacoes': 'avaliação',
+  'videos.lista': 'vídeo', 'sobreMim.paragrafos': 'parágrafo', 'cases.lista': 'case', 'fotosUgc.fotos': 'foto', 'diferenciais.lista': 'diferencial', 'marcas.lista': 'marca', 'marcas.avaliacoes': 'avaliação',
   'resultados.numeros': 'número', 'resultados.prints': 'print', 'resultados.depoimentos': 'depoimento',
   'comoTrabalho.incluso': 'item do "incluso"', 'valores.pacotes': 'pacote', 'valores.avulsos': 'item avulso',
 };
