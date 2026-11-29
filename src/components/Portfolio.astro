@@ -58,6 +58,7 @@ const menu = [
 ];
 // Nicho do menu: leva para o grupo de vídeos daquele nicho, se existir; senão, para os vídeos.
 const nichosComVideo = new Set(videosDaGrade.map((v) => (v.nicho ? chaveDoNicho(v.nicho) : '')));
+const temFotos = !!c.fotosUgc?.mostrar && (c.fotosUgc.fotos.length ?? 0) > 0;
 const linkDoNicho = (nicho: string) => (nichosComVideo.has(chaveDoNicho(nicho)) ? `#nicho-${chaveDoNicho(nicho)}` : '#videos');
 ---
 
@@ -101,6 +102,12 @@ const linkDoNicho = (nicho: string) => (nichosComVideo.has(chaveDoNicho(nicho)) 
                   <a href={linkDoNicho(n)}>{n}</a>
                 </li>
               ))}
+              {/* "Fotos" no fim da linha, levando à seção Fotos UGC (quando ela aparece no site). */}
+              {temFotos && (
+                <li>
+                  <a href="#fotos-ugc">Fotos</a>
+                </li>
+              )}
             </ul>
           </nav>
         </div>
