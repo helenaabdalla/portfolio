@@ -151,6 +151,25 @@ export const esquema = z
         .optional(),
     }),
 
+    // Seus pets: aparecem dentro da seção de vídeos do nicho escolhido (ex.: 'Pet'),
+    // para a marca conhecer e escolher com qual pet quer o conteúdo.
+    pets: z
+      .strictObject({
+        nicho: texto('faltou dizer em qual nicho os pets aparecem (ex.: "Pet")'),
+        titulo: opcional,
+        lista: z
+          .array(
+            z.strictObject({
+              foto: imagem('da foto do pet'),
+              nome: texto('faltou o nome do pet'),
+              idade: opcional,
+              raca: opcional,
+            }),
+          )
+          .default([]),
+      })
+      .optional(),
+
     // Faixa de aviso no alto do site, acima do cabeçalho (ex.: agenda de Natal).
     aviso: z
       .strictObject({
@@ -383,7 +402,7 @@ export type Conteudo = z.output<typeof esquema>;
 const SECOES: Record<string, string> = {
   modoExemplo: 'Modo exemplo', endereco: 'Endereço do site', modoDosVideos: 'Modo dos vídeos', urlDosVideos: 'URL dos vídeos',
   tema: 'Tema', cores: 'Cores',
-  topo: 'Topo', aviso: 'Faixa de aviso', sobreMim: 'Sobre mim', fotosUgc: 'Fotos UGC', cases: 'Cases', videos: 'Vídeos', campanha: 'Campanha', diferenciais: 'Diferenciais', marcas: 'Marcas',
+  topo: 'Topo', aviso: 'Faixa de aviso', pets: 'Pets', sobreMim: 'Sobre mim', fotosUgc: 'Fotos UGC', cases: 'Cases', videos: 'Vídeos', campanha: 'Campanha', diferenciais: 'Diferenciais', marcas: 'Marcas',
   resultados: 'Resultados', comoTrabalho: 'Como trabalho', valores: 'Valores', contato: 'Contato', seo: 'SEO',
 };
 const ITENS: Record<string, string> = {

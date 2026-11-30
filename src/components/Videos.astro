@@ -2,7 +2,13 @@
 // Vídeos por nicho: um bloco por nicho, na ordem do menu "Explore" do cabeçalho
 // (c.topo.nichosDoMenu), com 4 vídeos por linha no computador. Cada vídeo mostra só a capa
 // e um botão de play; ao tocar, o botão some e o vídeo toca com som e controles.
+import { Image, getImage } from 'astro:assets';
 import { c, videosDaGrade, chaveDoNicho, urlDoArquivo, type Video } from '../lib/site';
+
+const pets = c.pets;
+// Versão maior de cada foto, para o pop-up que abre ao clicar na fotinha.
+const fotosGrandes = pets ? await Promise.all(pets.lista.map((p) => getImage({ src: p.foto, width: 800, format: 'webp' }))) : [];
+const legendaDoPet = (p: { nome: string; idade?: string; raca?: string }) => [p.nome, p.idade, p.raca].filter(Boolean).join(' · ');
 
 // Agrupa os vídeos por nicho, na ordem em que aparecem na lista.
 const grupos = new Map<string, { nome: string; chave: string; videos: Video[] }>();
@@ -77,9 +83,48 @@ const descricao = (v: Video) => `${v.formato ? `${v.formato} para ` : 'Vídeo pa
             </li>
           ))}
         </ul>
+        {/* Pets da creator, no nicho escolhido em c.pets.nicho (ex.: Pet). */}
+        {pets && pets.lista.length > 0 && chaveDoNicho(pets.nicho) === g.chave && (
+          <div class="pets">
+            {pets.titulo && <h3>{pets.titulo}</h3>}
+            <ul class="lista-pets">
+              {pets.lista.map((p, i) => (
+                <li>
+                  <button
+                    class="foto-pet"
+                    type="button"
+                    data-grande={fotosGrandes[i].src}
+                    data-legenda={legendaDoPet(p)}
+                    aria-label={`Ampliar a foto de ${p.nome}`}
+                  >
+                    <Image src={p.foto} alt={`${p.nome}${p.raca ? `, ${p.raca}` : ''}`} widths={[64, 128]} sizes="56px" format="webp" loading="lazy" />
+                  </button>
+                  <div>
+                    <p class="nome-pet">{p.nome}</p>
+                    {(p.idade || p.raca) && <p class="info-pet">{[p.idade, p.raca].filter(Boolean).join(' · ')}</p>}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
     ))
   }
+  {/* Pop-up da foto do pet: abre ao clicar na fotinha; fecha no X, no Esc ou clicando fora da foto. */}
+  {pets && pets.lista.length > 0 && (
+    <dialog class="pop-pet" aria-label="Foto do pet">
+      <figure>
+        <img src="" alt="" width="800" height="800" />
+        <button class="fechar-pet" type="button" aria-label="Fechar foto">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+        </button>
+        <figcaption></figcaption>
+      </figure>
+    </dialog>
+  )}
 </section>
 
 <script>
@@ -119,9 +164,155 @@ const descricao = (v: Video) => `${v.formato ? `${v.formato} para ` : 'Vídeo pa
     addEventListener('resize', atualizar);
     atualizar();
   });
+
+  // Pop-up das fotos dos pets.
+  const pop = document.querySelector<HTMLDialogElement>('.pop-pet');
+  if (pop) {
+    const img = pop.querySelector('img')!;
+    const legenda = pop.querySelector('figcaption')!;
+    document.querySelectorAll<HTMLButtonElement>('.foto-pet').forEach((botao) => {
+      botao.addEventListener('click', () => {
+        img.src = botao.dataset.grande!;
+        img.alt = botao.querySelector('img')?.alt ?? '';
+        legenda.textContent = botao.dataset.legenda ?? '';
+        pop.showModal();
+      });
+    });
+    pop.querySelector('.fechar-pet')!.addEventListener('click', () => pop.close());
+    // Clique fora da foto (no fundo escuro) também fecha.
+    pop.addEventListener('click', (e) => {
+      if (e.target === pop) pop.close();
+    });
+  }
 </script>
 
 <style>
+  /* Pets: um adendo discreto abaixo dos vídeos. Fotinhas redondas com bordinha cinza clara,
+     nome e idade · raça ao lado. */
+  .pets {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.5rem;
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--linha);
+  }
+  .pets h3 {
+    font-family: var(--f-corpo);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--suave);
+  }
+  .lista-pets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+  }
+  .lista-pets li {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .lista-pets :global(img) {
+    flex-shrink: 0;
+    width: 56px;
+    height: 56px;
+    object-fit: cover;
+    border: 1px solid #d4d4d4;
+    border-radius: 50%;
+    background: #fff;
+  }
+  .foto-pet {
+    flex-shrink: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    cursor: zoom-in;
+    transition: transform 0.15s ease;
+  }
+  .foto-pet:hover {
+    transform: scale(1.06);
+  }
+  .foto-pet:focus-visible {
+    outline: 2px solid var(--verde, currentColor);
+    outline-offset: 3px;
+  }
+  /* Pop-up: a foto grande no meio da tela, fundo escurecido e o X no canto da foto. */
+  .pop-pet {
+    max-width: none;
+    max-height: none;
+    margin: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    overflow: visible;
+  }
+  .pop-pet::backdrop {
+    background: rgb(0 0 0 / 0.7);
+  }
+  .pop-pet figure {
+    position: relative;
+  }
+  .pop-pet img {
+    display: block;
+    width: min(85vw, 480px, 75vh);
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border: 1px solid #d4d4d4;
+    background: #fff;
+  }
+  .pop-pet figcaption {
+    margin-top: 0.6rem;
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-align: center;
+  }
+  .fechar-pet {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #fff;
+    color: #000;
+    cursor: pointer;
+    box-shadow: 0 1px 6px rgb(0 0 0 / 0.25);
+  }
+  .fechar-pet:hover {
+    background: var(--offwhite, #eee);
+  }
+  .fechar-pet:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+  }
+  .nome-pet {
+    font-size: 0.9rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .info-pet {
+    font-size: 0.75rem;
+    color: var(--suave);
+  }
+  /* Celular: 2 pets por linha. */
+  @media (max-width: 559px) {
+    .lista-pets {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+  }
   .cabeca-nicho {
     display: flex;
     align-items: center;

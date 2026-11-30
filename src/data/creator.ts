@@ -87,7 +87,7 @@ export default defineCreator({
     subtitulo: 'Histórias pensadas nos mínimos detalhes para o seu público se ver, se encantar e escolher você.',
     // Nichos da linha "Explore" do cabeçalho. Quando houver vídeos com o mesmo nicho,
     // o link leva direto para eles.
-    nichosDoMenu: ['Beleza', 'Moda', 'Tecnologia', 'Pet', 'Experiência', 'Gastronomia'],
+    nichosDoMenu: ['Pet', 'Beleza', 'Moda', 'Tecnologia', 'Experiência', 'Gastronomia'],
     botao: {
       // Texto do botão principal.
       texto: 'Quero um orçamento',
@@ -244,6 +244,19 @@ export default defineCreator({
       // Gastronomia (mesmo vídeo do case Zespri)
       { arquivo: 'zespri-kiwi.mp4', marca: 'Zespri', nicho: 'Gastronomia', duracao: '0:56', autoral: false },
       { arquivo: 'gastronomia-naturallis.mp4', marca: 'Naturallis', nicho: 'Gastronomia', duracao: '0:46', autoral: false },
+    ],
+  },
+
+  // ── MEUS PETS ──────────────────────────────────────────────────────────────
+  // Aparecem dentro da seção de vídeos do nicho indicado, para a marca escolher o pet.
+  pets: {
+    nicho: 'Pet',
+    titulo: 'Conheça meus pets',
+    lista: [
+      { foto: 'pet-gris.jpg', nome: 'Gris', idade: '2 anos', raca: 'SRD' },
+      { foto: 'pet-noir.jpg', nome: 'Noir', idade: '8 meses', raca: 'SRD' },
+      { foto: 'pet-bento.jpg', nome: 'Bento', idade: '1,5 ano', raca: 'Lhasa Apso' },
+      { foto: 'pet-toddy.jpg', nome: 'Toddy', idade: '10 anos', raca: 'Vira-lata' },
     ],
   },
 
