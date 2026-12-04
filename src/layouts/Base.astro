@@ -3,6 +3,8 @@
 import { Font } from 'astro:assets';
 import { c, visual as visualPadrao, endereco, tituloDaPagina, descricaoDaPagina, linkDeContato, nichosDosVideos, type Visual } from '../lib/site';
 import { TEMAS } from '../lib/temas';
+// Detalhes do tema Helena (Lavanda Lab). Todas as regras começam com html[data-tema="helena"]: os outros temas não mudam.
+import '../styles/tema-helena.css';
 
 interface Props {
   /** Tema da página. Padrão: o escolhido em src/data/creator.ts. */
@@ -90,6 +92,7 @@ const nomesDosTemas: Record<string, string> = { revista: 'Revista', noite: 'Noit
 
     <Font cssVariable={fontes.titulo.variavel as any} preload={preloadTitulo} />
     <Font cssVariable={fontes.corpo.variavel as any} preload={[{ weight: 400, style: 'normal' }]} />
+    {visual.nome === 'helena' && <Font cssVariable={'--fonte-jetbrainsMono' as any} />}
   </head>
   <body>
     <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -218,16 +221,9 @@ const nomesDosTemas: Record<string, string> = { revista: 'Revista', noite: 'Noit
     border-bottom: 4px solid #c9a956;
   }
 
-  /* Helena: as cores da paleta que não são fundo, texto nem destaque. Os componentes usam
-     var(--rosa, ...) com uma cor reserva, então os outros temas continuam funcionando. */
-  html[data-tema='helena'] {
-    --rosa: #d8a7b8;
-    --rosa-claro: #f2dfe3;
-    --salvia: #aab99b;
-    --offwhite: #f4e9df;
-    --verde: #59634e;
-    --preto: #000000;
-  }
+  /* Helena: as cores extras da paleta (--rosa, --salvia, --verde...) ficam em src/styles/tema-helena.css,
+     junto com o resto do tema Lavanda Lab. Os componentes usam var(--rosa, ...) com uma cor reserva,
+     então os outros temas continuam funcionando. */
 
   /* Peças usadas em várias seções */
   .recuo {

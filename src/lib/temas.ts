@@ -9,13 +9,16 @@ export const FONTES = {
   youngSerif: { nome: 'Young Serif', pesos: [400], italico: false, generica: 'serif' },
   bodoni: { nome: 'Bodoni Moda', pesos: [500], italico: true, generica: 'serif' },
   instrumentSans: { nome: 'Instrument Sans', pesos: [400, 600], italico: false, generica: 'sans-serif' },
-  inter: { nome: 'Inter', pesos: [400, 600], italico: false, generica: 'sans-serif' },
+  inter: { nome: 'Inter', pesos: [400, 600, 500], italico: false, generica: 'sans-serif' },
   figtree: { nome: 'Figtree', pesos: [400, 600], italico: false, generica: 'sans-serif' },
   dmSans: { nome: 'DM Sans', pesos: [400, 600], italico: false, generica: 'sans-serif' },
   barlowCondensed: { nome: 'Barlow Condensed', pesos: [700], italico: true, generica: 'sans-serif' },
   barlow: { nome: 'Barlow', pesos: [400, 600], italico: false, generica: 'sans-serif' },
   // O primeiro peso é o dos títulos (é o que a página pré-carrega).
   montserrat: { nome: 'Montserrat', pesos: [800, 400, 600], italico: false, generica: 'sans-serif' },
+  spaceGrotesk: { nome: 'Space Grotesk', pesos: [600, 400, 500, 700], italico: false, generica: 'sans-serif' },
+  // Fonte de "código" do tema Helena (Lavanda Lab): etiquetas, números e selos. Carregada em Base.astro.
+  jetbrainsMono: { nome: 'JetBrains Mono', pesos: [400, 500], italico: false, generica: 'monospace' },
 } as const;
 
 export type ChaveFonte = keyof typeof FONTES;
@@ -52,11 +55,13 @@ export const TEMAS = {
     fundo: '#F4F5F1', texto: '#0E2219', destaque: '#006437', titulo: 'barlowCondensed', corpo: 'barlow',
     peso: 700, caixa: 'uppercase', espacamento: '0.005em', raio: '4px', escala: 1.2, letra: 0.5, topoNaCampanha: true, corDoTopo: '#006437',
   },
-  // Paleta da Helena: creme claro, preto, verde profundo, com rosa antigo, verde sálvia e off-white
-  // nos detalhes (essas três ficam em Base.astro, em html[data-tema='helena']).
+  // Aqua, a identidade da Helena (desde 04/12/2026): branco quente, grafite, Pantone Aqua Splash (#85CED1)
+  // e rosa #FFC5D3. O destaque em texto é o aqua escuro (#1F7376), porque o Aqua Splash não dá leitura em
+  // fundo claro. Títulos em Space Grotesk, texto em Inter, etiquetas e números em JetBrains Mono.
+  // Grade pontilhada, cursor piscando e o resto do visual em src/styles/tema-helena.css.
   helena: {
-    fundo: '#F7F4EE', texto: '#000000', destaque: '#59634E', titulo: 'montserrat', corpo: 'montserrat',
-    peso: 800, caixa: 'uppercase', espacamento: '-0.01em', raio: '0px', escala: 0.85, letra: 0.69, topoNaCampanha: false, corDoTopo: null,
+    fundo: '#FFFCFA', texto: '#2D2A32', destaque: '#1F7376', titulo: 'spaceGrotesk', corpo: 'inter',
+    peso: 600, caixa: 'none', espacamento: '-0.025em', raio: '14px', escala: 1, letra: 0.62, topoNaCampanha: false, corDoTopo: null,
   },
 } as const satisfies Record<
   string,
