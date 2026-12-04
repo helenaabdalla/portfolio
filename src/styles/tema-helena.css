@@ -11,10 +11,12 @@ html[data-tema="helena"] {
   --aqua: #85CED1;        /* Pantone 14-4812 TCX Aqua Splash */
   --aqua-clara: #E4F5F5;
   --aqua-linha: #CDEBEC;
-  --aqua-escura: #1F7376;  /* texto de destaque: 5,6:1 sobre o fundo */
+  /* Texto de destaque (#1F7376, 5,6:1 sobre o fundo): vem do destaque do tema, então o campo `cores`
+     de src/data/creator.ts continua mandando. O mesmo vale para o grafite (cor do texto). */
+  --aqua-escura: var(--destaque);
   --rosa-pastel: #FFC5D3;
   --rosa-pastel-clara: #FFEAF0;
-  --grafite: #2D2A32;
+  --grafite: var(--texto);
   /* Nomes do tema original, para as regras abaixo. */
   --lavanda: var(--aqua-linha);
   --lavanda-clara: var(--aqua-clara);
@@ -22,21 +24,15 @@ html[data-tema="helena"] {
   --indigo: var(--aqua-escura);
   --f-mono: var(--fonte-jetbrainsMono), ui-monospace, monospace;
 
-  --fundo: #FFFCFA !important;
-  --texto: #2D2A32 !important;
+  /* Fundo, texto, destaque e o estilo dos títulos vêm de src/lib/temas.ts (e do campo `cores`).
+     Aqui só as cores que o site calcularia diferente do que a paleta pede. */
   --suave: #6B6570 !important;
   --superficie: #E4F5F5 !important;
   --linha: #CDEBEC !important;
-  --destaque: #1F7376 !important;
-  --no-destaque: #FFFFFF !important;
   --campanha-fundo: #2D2A32 !important;
   --campanha-texto: #FFFCFA !important;
   --campanha-suave: #C9C3CC !important;
   --campanha-linha: #47434D !important;
-  --peso-titulo: 600 !important;
-  --caixa-titulo: none !important;
-  --espaco-titulo: -0.025em !important;
-  --raio: 14px !important;
 
   /* Nomes antigos da paleta Helena, que os componentes ainda usam com cor reserva. */
   --rosa: #FFC5D3;
@@ -62,7 +58,8 @@ html[data-tema="helena"] .kicker {
   text-transform: lowercase;
   color: var(--indigo);
 }
-html[data-tema="helena"] .kicker::before { content: "// "; opacity: 0.6; }
+/* O "/ ''" faz o leitor de tela pular o enfeite. */
+html[data-tema="helena"] .kicker::before { content: "// " / ""; opacity: 0.6; }
 
 /* Botões */
 html[data-tema="helena"] .botao,
@@ -173,7 +170,7 @@ html[data-tema="helena"] .contato h2 span { color: var(--aqua); }
 html[data-tema="helena"] .barra { background: rgba(255, 252, 250, 0.94); }
 html[data-tema="helena"] .barra .marca { display: grid; grid-template-columns: auto 1fr; column-gap: 0.7rem; align-items: center; }
 html[data-tema="helena"] .barra .marca::before {
-  content: "HA"; grid-row: span 2; display: grid; place-items: center;
+  content: "HA" / ""; grid-row: span 2; display: grid; place-items: center;
   width: 2.4rem; height: 2.4rem; border-radius: 12px;
   background: var(--aqua); color: var(--grafite);
   font-family: var(--f-titulo); font-weight: 600; font-size: 0.95rem; letter-spacing: -0.02em;
@@ -214,4 +211,8 @@ html[data-tema="helena"] .pacotes { background: transparent !important; }
 /* Botões de fundo claro (destaque): aqua com texto grafite, rosa ao passar o mouse.
    Nas seções escuras o destaque já é aqua, com texto grafite. */
 html[data-tema="helena"] .botao { background: var(--aqua); color: var(--grafite); }
+/* Contorno fino no aqua escuro: o botão aqua não some sobre os fundos aqua-claros (topo, marcas). */
+html[data-tema="helena"] .botao,
+html[data-tema="helena"] .topo .explorar,
+html[data-tema="helena"] .barra .criar { box-shadow: inset 0 0 0 1px #1F7376; }
 html[data-tema="helena"] .botao:hover { background: var(--rosa-pastel); }

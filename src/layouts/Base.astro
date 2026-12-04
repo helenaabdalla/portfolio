@@ -3,7 +3,7 @@
 import { Font } from 'astro:assets';
 import { c, visual as visualPadrao, endereco, tituloDaPagina, descricaoDaPagina, linkDeContato, nichosDosVideos, type Visual } from '../lib/site';
 import { TEMAS } from '../lib/temas';
-// Detalhes do tema Helena (Lavanda Lab). Todas as regras começam com html[data-tema="helena"]: os outros temas não mudam.
+// Detalhes do tema Helena (paleta Aqua). Todas as regras começam com html[data-tema="helena"]: os outros temas não mudam.
 import '../styles/tema-helena.css';
 
 interface Props {
@@ -222,7 +222,7 @@ const nomesDosTemas: Record<string, string> = { revista: 'Revista', noite: 'Noit
   }
 
   /* Helena: as cores extras da paleta (--rosa, --salvia, --verde...) ficam em src/styles/tema-helena.css,
-     junto com o resto do tema Lavanda Lab. Os componentes usam var(--rosa, ...) com uma cor reserva,
+     junto com o resto do tema (paleta Aqua). Os componentes usam var(--rosa, ...) com uma cor reserva,
      então os outros temas continuam funcionando. */
 
   /* Peças usadas em várias seções */

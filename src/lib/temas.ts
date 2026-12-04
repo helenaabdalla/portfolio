@@ -17,7 +17,7 @@ export const FONTES = {
   // O primeiro peso é o dos títulos (é o que a página pré-carrega).
   montserrat: { nome: 'Montserrat', pesos: [800, 400, 600], italico: false, generica: 'sans-serif' },
   spaceGrotesk: { nome: 'Space Grotesk', pesos: [600, 400, 500, 700], italico: false, generica: 'sans-serif' },
-  // Fonte de "código" do tema Helena (Lavanda Lab): etiquetas, números e selos. Carregada em Base.astro.
+  // Fonte de "código" do tema Helena (paleta Aqua): etiquetas, números e selos. Carregada em Base.astro.
   jetbrainsMono: { nome: 'JetBrains Mono', pesos: [400, 500], italico: false, generica: 'monospace' },
 } as const;
 
