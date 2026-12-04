@@ -9,9 +9,8 @@ const comLogo = marcas.lista.filter((m) => m.logo);
 const semLogo = marcas.lista.filter((m) => !m.logo);
 // Cada logo leva ~3 segundos para passar: com mais marcas, a volta fica mais longa, na mesma velocidade.
 const duracao = Math.max(comLogo.length * 3, 20);
-// Feedbacks em 3 colunas: cada cartão vai na coluna escolhida em `coluna`; quem não tiver
-// coluna é distribuído em sequência (1, 2, 3, 1...). No celular as colunas ficam uma embaixo da outra.
-const colunas = [1, 2, 3].map((n) => marcas.avaliacoes.filter((a, i) => (a.coluna ?? (i % 3) + 1) === n));
+// Feedbacks num carrossel com setas: 3 por tela no computador, 2 no tablet e 1 no celular,
+// na ordem da lista.
 ---
 
 <section class="marcas" id="marcas" aria-labelledby="marcas-titulo">
@@ -53,9 +52,20 @@ const colunas = [1, 2, 3].map((n) => marcas.avaliacoes.filter((a, i) => (a.colun
   {
     marcas.avaliacoes.length > 0 ? (
       <div class="avaliacoes">
-        {colunas.map((cartoes) => cartoes.length > 0 && (
-        <ul class="coluna">
-        {cartoes.map((a) => (
+        <div class="setas">
+          <button class="seta" type="button" data-direcao="-1" aria-controls="fila-feedbacks" aria-label="Feedbacks anteriores" disabled>
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <path d="M14.5 6 8.5 12l6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <button class="seta" type="button" data-direcao="1" aria-controls="fila-feedbacks" aria-label="Próximos feedbacks">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <path d="m9.5 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+        <ul class="fila-feedbacks" id="fila-feedbacks" aria-label="Feedbacks das marcas">
+        {marcas.avaliacoes.map((a) => (
           <li>
             <div class="topo-cartao">
               {a.logo ? (
@@ -78,13 +88,13 @@ const colunas = [1, 2, 3].map((n) => marcas.avaliacoes.filter((a, i) => (a.colun
             </div>
             {a.texto && (
               <blockquote>
-                <p>“{a.texto}”</p>
+                <p class="texto-feedback">“{a.texto}”</p>
+                <button class="ler-mais" type="button" aria-expanded="false" hidden>Ler mais</button>
               </blockquote>
             )}
           </li>
         ))}
         </ul>
-        ))}
       </div>
     ) : (
       import.meta.env.DEV && (
@@ -96,6 +106,49 @@ const colunas = [1, 2, 3].map((n) => marcas.avaliacoes.filter((a, i) => (a.colun
   }
   </div>
 </section>
+
+<script>
+  // Setas dos feedbacks: andam uma "tela" para o lado (3 cartões no computador).
+  // Cada seta fica apagada quando não há mais feedbacks naquela direção.
+  const fila = document.querySelector<HTMLElement>('.fila-feedbacks');
+  const setas = [...document.querySelectorAll<HTMLButtonElement>('.avaliacoes .seta')];
+  if (fila && setas.length === 2) {
+    const atualizar = () => {
+      const fim = fila.scrollWidth - fila.clientWidth - 2;
+      setas[0].disabled = fila.scrollLeft <= 2;
+      setas[1].disabled = fila.scrollLeft >= fim;
+      // Com todos os cartões cabendo na tela, as setas nem aparecem.
+      setas[0].parentElement!.hidden = fim <= 0;
+    };
+    setas.forEach((seta) =>
+      seta.addEventListener('click', () => {
+        fila.scrollBy({ left: Number(seta.dataset.direcao) * fila.clientWidth, behavior: 'smooth' });
+      }),
+    );
+    fila.addEventListener('scroll', atualizar, { passive: true });
+    addEventListener('resize', atualizar);
+    atualizar();
+  }
+
+  // Feedback longo mostra só as primeiras linhas, com "Ler mais" para abrir o resto.
+  const conferirTextos = () =>
+    document.querySelectorAll<HTMLElement>('.avaliacoes blockquote').forEach((bloco) => {
+      const texto = bloco.querySelector<HTMLElement>('.texto-feedback')!;
+      const botao = bloco.querySelector<HTMLButtonElement>('.ler-mais')!;
+      if (texto.classList.contains('aberto')) return;
+      botao.hidden = texto.scrollHeight <= texto.clientHeight + 2;
+    });
+  document.querySelectorAll<HTMLButtonElement>('.avaliacoes .ler-mais').forEach((botao) =>
+    botao.addEventListener('click', () => {
+      const texto = botao.previousElementSibling as HTMLElement;
+      const aberto = texto.classList.toggle('aberto');
+      botao.textContent = aberto ? 'Ler menos' : 'Ler mais';
+      botao.setAttribute('aria-expanded', String(aberto));
+    }),
+  );
+  addEventListener('resize', conferirTextos);
+  conferirTextos();
+</script>
 
 <style>
   /* Faixa em off-white, de ponta a ponta da tela (nos outros temas, a cor dos cartões). */
@@ -236,23 +289,76 @@ const colunas = [1, 2, 3].map((n) => marcas.avaliacoes.filter((a, i) => (a.colun
     font-weight: 600;
   }
 
-  /* Feedbacks em 3 colunas fixas, como um mural: cada cartão tem a altura do próprio texto. */
+  /* Feedbacks lado a lado num carrossel: setas verdes à direita, em cima; a fila anda para o lado
+     (com as setas ou com o dedo). 1 por tela no celular, 2 no tablet, 3 no computador. */
   .avaliacoes {
     display: grid;
     gap: 1rem;
-    align-items: start;
     margin-top: clamp(2.5rem, 5vw, 3.5rem);
   }
-  .coluna {
-    display: grid;
-    gap: 1rem;
+  .setas {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
   }
-  @media (min-width: 760px) {
-    .avaliacoes {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+  .setas[hidden] {
+    display: none;
+  }
+  .seta {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 0;
+    border-radius: 4px;
+    background: var(--verde, var(--destaque));
+    color: #fff;
+    cursor: pointer;
+    transition: background-color 0.15s ease, opacity 0.15s ease;
+  }
+  .seta:hover:not(:disabled) {
+    background: var(--preto, var(--texto));
+  }
+  .seta:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+  .seta:focus-visible {
+    outline: 3px solid var(--texto);
+    outline-offset: 2px;
+  }
+  .fila-feedbacks {
+    --por-tela: 1;
+    --vao: 1rem;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - (var(--por-tela) - 1) * var(--vao)) / var(--por-tela));
+    gap: var(--vao);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    /* Espaço para a sombra dos cartões não ser cortada. */
+    padding-block: 0.25rem 1rem;
+  }
+  .fila-feedbacks::-webkit-scrollbar {
+    display: none;
+  }
+  .fila-feedbacks > li {
+    scroll-snap-align: start;
+  }
+  @media (min-width: 640px) {
+    .fila-feedbacks {
+      --por-tela: 2;
+    }
+  }
+  @media (min-width: 960px) {
+    .fila-feedbacks {
+      --por-tela: 3;
     }
   }
   .avaliacoes li {
+    align-content: start;
     display: grid;
     gap: 0.9rem;
     padding: 1.25rem 1.4rem 1.4rem;
@@ -305,6 +411,33 @@ const colunas = [1, 2, 3].map((n) => marcas.avaliacoes.filter((a, i) => (a.colun
     margin: 0;
     font-size: 0.95rem;
     line-height: 1.7;
+  }
+  /* Até 6 linhas; o resto aparece no "Ler mais". */
+  .texto-feedback {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 6;
+    line-clamp: 6;
+    overflow: hidden;
+  }
+  .texto-feedback.aberto {
+    display: block;
+  }
+  .ler-mais {
+    margin-top: 0.4rem;
+    padding: 0.2rem 0;
+    border: 0;
+    background: none;
+    color: var(--verde, var(--destaque));
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+  }
+  .ler-mais[hidden] {
+    display: none;
   }
   .reservado {
     margin-top: clamp(2.5rem, 5vw, 3.5rem);
