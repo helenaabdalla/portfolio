@@ -1,0 +1,328 @@
+---
+// Botão "Dúvidas" fixo no canto da tela, com um robozinho. Ao tocar, abre uma conversa com
+// perguntas prontas; a marca toca numa pergunta e vê a resposta, com as opções
+// "Ver outras perguntas" e "Chamar no WhatsApp". O conteúdo vem de src/data/creator.ts (campo `duvidas`).
+import { c, linkDeContato, linkPrincipal } from '../lib/site';
+
+const d = c.duvidas!;
+const whatsapp = c.contato.whatsapp ? linkDeContato('whatsapp', d.mensagem || undefined) : linkPrincipal;
+---
+
+<div class="duvidas">
+  <section class="janela" id="janela-duvidas" aria-labelledby="titulo-duvidas" hidden>
+    <header class="topo-janela">
+      <span class="robo robo-pequeno" aria-hidden="true">
+        <svg viewBox="0 0 40 40"><use href="#robo-duvidas" /></svg>
+      </span>
+      <p id="titulo-duvidas">{d.titulo}</p>
+      <button class="fechar" type="button" aria-label="Fechar dúvidas">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      </button>
+    </header>
+
+    <div class="conversa" aria-live="polite">
+      {/* Lista de perguntas */}
+      <div class="tela-lista">
+        <p class="balao balao-robo">Oi! Separei as perguntas que as marcas mais me fazem. Toque em uma delas:</p>
+        <ul class="perguntas">
+          {d.perguntas.map((p, i) => (
+            <li>
+              <button class="pergunta" type="button" data-indice={i}>{p.pergunta}</button>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {/* Uma resposta por pergunta; só a escolhida aparece. */}
+      {d.perguntas.map((p, i) => (
+        <div class="tela-resposta" data-resposta={i} hidden>
+          <p class="balao balao-marca">{p.pergunta}</p>
+          <p class="balao balao-robo resposta">{p.resposta}</p>
+          <div class="acoes">
+            <button class="voltar" type="button">Ver outras perguntas</button>
+            <a class="whats" href={whatsapp} target="_blank" rel="noopener">Chamar no WhatsApp <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <button class="abrir" type="button" aria-expanded="false" aria-controls="janela-duvidas">
+    <span class="robo" aria-hidden="true">
+      <svg viewBox="0 0 40 40">
+        {/* Robô próprio: cabeça arredondada com antena, visor com olhinhos e sorriso, e orelhas laterais. */}
+        <symbol id="robo-duvidas" viewBox="0 0 40 40">
+          <line x1="20" y1="6.5" x2="20" y2="11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          <circle cx="20" cy="5.5" r="2" fill="currentColor" />
+          <rect x="9" y="11" width="22" height="18" rx="6" fill="currentColor" />
+          <rect x="6" y="17" width="2.6" height="6" rx="1.3" fill="currentColor" />
+          <rect x="31.4" y="17" width="2.6" height="6" rx="1.3" fill="currentColor" />
+          <rect x="12.5" y="14.5" width="15" height="10" rx="4" fill="var(--verde, #59634e)" />
+          <circle cx="16.6" cy="18.6" r="1.6" fill="currentColor" />
+          <circle cx="23.4" cy="18.6" r="1.6" fill="currentColor" />
+          <path d="M17.4 21.6c1.4 1.3 3.8 1.3 5.2 0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+          <rect x="15" y="30.5" width="10" height="2.4" rx="1.2" fill="currentColor" />
+        </symbol>
+        <use href="#robo-duvidas" />
+      </svg>
+    </span>
+    <span class="rotulo">{d.botao}</span>
+  </button>
+</div>
+
+<script>
+  const caixa = document.querySelector<HTMLElement>('.duvidas');
+  if (caixa) {
+    const abrir = caixa.querySelector<HTMLButtonElement>('.abrir')!;
+    const janela = caixa.querySelector<HTMLElement>('.janela')!;
+    const lista = caixa.querySelector<HTMLElement>('.tela-lista')!;
+    const respostas = [...caixa.querySelectorAll<HTMLElement>('.tela-resposta')];
+    const conversa = caixa.querySelector<HTMLElement>('.conversa')!;
+
+    const mostrarLista = () => {
+      respostas.forEach((r) => (r.hidden = true));
+      lista.hidden = false;
+      conversa.scrollTop = 0;
+    };
+    const alternar = (aberta: boolean) => {
+      janela.hidden = !aberta;
+      abrir.setAttribute('aria-expanded', String(aberta));
+      if (aberta) {
+        mostrarLista();
+        caixa.querySelector<HTMLButtonElement>('.pergunta')?.focus();
+      } else abrir.focus();
+    };
+
+    abrir.addEventListener('click', () => alternar(janela.hidden));
+    caixa.querySelector('.fechar')!.addEventListener('click', () => alternar(false));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !janela.hidden) alternar(false);
+    });
+
+    caixa.querySelectorAll<HTMLButtonElement>('.pergunta').forEach((botao) => {
+      botao.addEventListener('click', () => {
+        lista.hidden = true;
+        const r = respostas[Number(botao.dataset.indice)];
+        r.hidden = false;
+        conversa.scrollTop = 0;
+        r.querySelector<HTMLButtonElement>('.voltar')?.focus({ preventScroll: true });
+      });
+    });
+    caixa.querySelectorAll<HTMLButtonElement>('.voltar').forEach((b) =>
+      b.addEventListener('click', () => {
+        mostrarLista();
+        caixa.querySelector<HTMLButtonElement>('.pergunta')?.focus();
+      }),
+    );
+  }
+</script>
+
+<style>
+  /* Fica no canto inferior direito e acompanha a rolagem. */
+  .duvidas {
+    position: fixed;
+    right: clamp(0.75rem, 2.5vw, 1.5rem);
+    bottom: clamp(0.75rem, 2.5vw, 1.5rem);
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.75rem;
+  }
+  [hidden] {
+    display: none !important;
+  }
+
+  /* Botão: robô branco num círculo verde, com a palavra "Dúvidas" ao lado. */
+  .abrir {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.2rem 0.75rem 0.2rem 0.2rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--verde, #59634e);
+    color: #fff;
+    font-family: inherit;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgb(0 0 0 / 0.18);
+    transition: transform 0.15s ease;
+  }
+  .abrir:hover {
+    transform: translateY(-2px);
+  }
+  .abrir:focus-visible,
+  .janela button:focus-visible,
+  .janela a:focus-visible {
+    outline: 2px solid var(--preto, #000);
+    outline-offset: 2px;
+  }
+  .robo {
+    display: grid;
+    place-items: center;
+    width: 1.85rem;
+    height: 1.85rem;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.14);
+    color: #fff;
+  }
+  .robo svg {
+    width: 1.4rem;
+    height: 1.4rem;
+  }
+
+  /* Janela da conversa. */
+  .janela {
+    display: flex;
+    flex-direction: column;
+    width: min(22rem, calc(100vw - 1.5rem));
+    max-height: min(34rem, calc(100vh - 6rem));
+    overflow: hidden;
+    border: 1px solid var(--linha, #ddd);
+    background: var(--fundo, #fff);
+    color: var(--texto, #000);
+    box-shadow: 0 12px 32px rgb(0 0 0 / 0.18);
+  }
+  .topo-janela {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.65rem 0.75rem;
+    background: var(--verde, #59634e);
+    color: #fff;
+  }
+  .topo-janela p {
+    flex: 1;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+  .robo-pequeno {
+    width: 2rem;
+    height: 2rem;
+  }
+  .robo-pequeno svg {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+  .fechar {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+  }
+  .fechar:hover {
+    background: rgb(255 255 255 / 0.15);
+  }
+  .conversa {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0.9rem;
+  }
+  .tela-lista,
+  .tela-resposta {
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  /* Balões de conversa: o do robô à esquerda, a pergunta da marca à direita. */
+  .balao {
+    max-width: 88%;
+    padding: 0.6rem 0.8rem;
+    font-size: 0.85rem;
+    line-height: 1.5;
+  }
+  .balao-robo {
+    justify-self: start;
+    border-radius: 0.9rem 0.9rem 0.9rem 0.2rem;
+    background: var(--offwhite, #f4e9df);
+  }
+  .balao-marca {
+    justify-self: end;
+    border-radius: 0.9rem 0.9rem 0.2rem 0.9rem;
+    background: var(--verde, #59634e);
+    color: #fff;
+  }
+  .resposta {
+    white-space: pre-line;
+  }
+
+  /* Perguntas prontas, como botões em lista. */
+  .perguntas {
+    display: grid;
+    gap: 0.4rem;
+  }
+  .pergunta {
+    width: 100%;
+    padding: 0.55rem 0.75rem;
+    border: 1px solid var(--salvia, #aab99b);
+    border-radius: 0.6rem;
+    background: transparent;
+    color: inherit;
+    font-family: inherit;
+    font-size: 0.82rem;
+    line-height: 1.35;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+  }
+  .pergunta:hover {
+    background: var(--rosa-claro, #f2dfe3);
+  }
+
+  /* Opções no fim da resposta. */
+  .acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.25rem;
+  }
+  .voltar,
+  .whats {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    min-height: 2.25rem;
+    padding: 0.4rem 0.85rem;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .voltar {
+    border: 1px solid var(--verde, #59634e);
+    background: transparent;
+    color: var(--verde, #59634e);
+  }
+  .voltar:hover {
+    background: var(--offwhite, #f4e9df);
+  }
+  .whats {
+    border: 1px solid var(--verde, #59634e);
+    background: var(--verde, #59634e);
+    color: #fff;
+  }
+  .whats:hover {
+    background: var(--preto, #000);
+    border-color: var(--preto, #000);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .abrir {
+      transition: none;
+    }
+  }
+</style>

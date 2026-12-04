@@ -14,6 +14,7 @@ import SobreMim from './SobreMim.astro';
 import Cases from './Cases.astro';
 import FotosUgc from './FotosUgc.astro';
 import Aviso from './Aviso.astro';
+import Duvidas from './Duvidas.astro';
 import { c, videosDaGrade, chaveDoNicho, videoSobreMim, casesDoSite, type Visual } from '../lib/site';
 
 interface Props {
@@ -128,6 +129,7 @@ const linkDoNicho = (nicho: string) => (nichosComVideo.has(chaveDoNicho(nicho)) 
     <p>© {new Date().getFullYear()} {c.topo.nome}</p>
     {c.modoExemplo && <p>Portfólio de exemplo, com dados fictícios</p>}
   </footer>
+  {c.duvidas?.mostrar && c.duvidas.perguntas.length > 0 && <Duvidas />}
 </Base>
 
 <style>

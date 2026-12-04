@@ -183,6 +183,25 @@ export const esquema = z
       })
       .optional(),
 
+    // Botão "Dúvidas" no canto da tela, que abre uma conversa com perguntas prontas.
+    duvidas: z
+      .strictObject({
+        mostrar: sim(true),
+        botao: z.string().trim().default('Dúvidas'),
+        titulo: z.string().trim().default('Dúvidas frequentes'),
+        // Mensagem que já aparece escrita no WhatsApp ao tocar em "Chamar no WhatsApp".
+        mensagem: opcional,
+        perguntas: z
+          .array(
+            z.strictObject({
+              pergunta: texto('faltou o texto da pergunta'),
+              resposta: texto('faltou a resposta da pergunta'),
+            }),
+          )
+          .default([]),
+      })
+      .optional(),
+
     fotosUgc: secao('Fotos UGC', {
       subtitulo: opcional,
       // Fotos da pasta src/imagens. Metade vai na linha de cima, metade na de baixo.
@@ -402,7 +421,7 @@ export type Conteudo = z.output<typeof esquema>;
 const SECOES: Record<string, string> = {
   modoExemplo: 'Modo exemplo', endereco: 'Endereço do site', modoDosVideos: 'Modo dos vídeos', urlDosVideos: 'URL dos vídeos',
   tema: 'Tema', cores: 'Cores',
-  topo: 'Topo', aviso: 'Faixa de aviso', pets: 'Pets', sobreMim: 'Sobre mim', fotosUgc: 'Fotos UGC', cases: 'Cases', videos: 'Vídeos', campanha: 'Campanha', diferenciais: 'Diferenciais', marcas: 'Marcas',
+  topo: 'Topo', aviso: 'Faixa de aviso', duvidas: 'Dúvidas', pets: 'Pets', sobreMim: 'Sobre mim', fotosUgc: 'Fotos UGC', cases: 'Cases', videos: 'Vídeos', campanha: 'Campanha', diferenciais: 'Diferenciais', marcas: 'Marcas',
   resultados: 'Resultados', comoTrabalho: 'Como trabalho', valores: 'Valores', contato: 'Contato', seo: 'SEO',
 };
 const ITENS: Record<string, string> = {

@@ -67,6 +67,67 @@ export default defineCreator({
     enfeite: 'natal',
   },
 
+  // ── DÚVIDAS ────────────────────────────────────────────────────────────────
+  // Botão com o robô no canto da tela. Abre uma conversa com perguntas prontas;
+  // a marca toca na pergunta e vê a resposta. Para pular linha numa resposta, use \n.
+  duvidas: {
+    mostrar: true,
+    botao: 'Dúvidas',
+    titulo: 'Dúvidas frequentes',
+    mensagem: 'Oi! Tenho uma dúvida sobre o seu serviço UGC.',
+    perguntas: [
+      {
+        pergunta: 'O que é UGC?',
+        resposta:
+          'UGC (User Generated Content) é conteúdo com cara de "gente de verdade" usando o produto, não de propaganda tradicional. Eu crio vídeos e fotos mostrando a experiência real com a sua marca, e a marca usa esse material nos próprios canais: redes sociais, anúncios, site e e-commerce.',
+      },
+      {
+        pergunta: 'Qual a diferença entre UGC e publi de influenciador?',
+        resposta:
+          'Na publi, o conteúdo é postado no perfil do influenciador para alcançar o público dele. No UGC, eu produzo e entrego o conteúdo para a marca, que publica onde quiser. Você paga pela produção e pelo direito de uso, não pelo alcance. Se tiver interesse, também posso fazer collab.',
+      },
+      {
+        pergunta: 'Preciso enviar o produto para a gravação?',
+        resposta:
+          'Sim. A marca precisa enviar o produto ou liberar o acesso ao serviço para que o conteúdo seja gravado com a experiência real. O frete de envio fica por conta da marca.',
+      },
+      {
+        pergunta: 'Preciso mandar um roteiro pronto?',
+        resposta:
+          'Não é obrigatório. Se a marca já tiver um briefing, eu sigo. Se não tiver, faço um diagnóstico de marketing da marca para definir o formato e os ganchos que fazem mais sentido para o seu objetivo, e envio o roteiro para você aprovar antes da gravação.',
+      },
+      {
+        pergunta: 'Quais formatos de conteúdo você entrega?',
+        resposta:
+          'Vídeos verticais (Reels, TikTok e Stories) ou YouTube Ads e fotos.\nOs formatos variam de acordo com nosso alinhamento, podendo ser unboxing, review, tutorial, depoimento, "antes e depois" e storytelling. Também posso entregar variações de gancho do mesmo vídeo e CTAs, para você testar o que performa melhor nos anúncios.',
+      },
+      {
+        pergunta: 'Qual é o prazo de entrega?',
+        resposta:
+          'O prazo é de até 8 dias úteis a partir do recebimento do produto e da aprovação do roteiro. Se você tiver uma data de campanha, me avise no início que conversamos para eu me organizar.',
+      },
+      {
+        pergunta: 'O vídeo vem editado? E se eu quiser ajustes?',
+        resposta:
+          'Sim, o conteúdo é entregue editado, com cortes, legendas e trilha quando for o caso. Também posso enviar o material bruto, se preferir. Cada entrega inclui até 2 rodadas de ajustes, desde que estejam dentro do briefing aprovado.',
+      },
+      {
+        pergunta: 'Posso usar o conteúdo em anúncios pagos?',
+        resposta:
+          'Pode! O uso em anúncios (tráfego pago) e o tempo de uso de imagem são combinados no orçamento, por exemplo 3, 6 ou 12 meses. Assim você fica com tudo certinho e sem risco de usar o conteúdo fora do combinado.',
+      },
+      {
+        pergunta: 'Teremos um contrato específico?',
+        resposta:
+          'Se a marca já trabalha com esse tipo de parceria, podemos usar o contrato de vocês. Se não tiver, eu envio um contrato meu para formalizar as entregas, os prazos e o uso de imagem.',
+      },
+      {
+        pergunta: 'Qual é a forma de pagamento?',
+        resposta: 'O pagamento pode ser feito via PIX ou com nota fiscal emitida pelo meu CNPJ.',
+      },
+    ],
+  },
+
   // ── TOPO ───────────────────────────────────────────────────────────────────
   topo: {
     nome: 'Helena Abdalla',
